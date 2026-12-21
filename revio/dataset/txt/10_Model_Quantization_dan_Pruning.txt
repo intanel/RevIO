@@ -1,0 +1,41 @@
+========================================================================
+ARTIFICIAL INTELLIGENCE | TOPIK #10
+KATEGORI: Arsitektur, Model Mutakhir & AI Generatif
+========================================================================
+10. Model Quantization & Pruning
+========================================================================
+
+1. PENGERTIAN & GAMBARAN UMUM
+------------------------------------------------------------------------
+Model Quantization dan Pruning adalah dua teknik kompresi utama yang bertujuan memangkas ukuran memori, mempercepat komputasi, serta menurunkan konsumsi daya jaringan saraf dalam. Tanpa teknik ini, banyak model AI modern hanya dapat dijalankan di pusat data mahal dengan deretan GPU kelas atas.
+
+Berkat kompresi yang cermat, model bahasa berparameter puluhan miliar kini dapat dijalankan di komputer desktop tunggal, sementara model visi dan audio dapat bekerja mulus di perangkat genggam dengan baterai terbatas.
+
+2. CARA KERJA & KONSEP KUNCI
+------------------------------------------------------------------------
+- Post-Training Quantization (PTQ): Mengonversi bobot model yang sudah terlatih dari presisi tinggi (FP16/FP32) menjadi angka lebih ringkas (INT8 atau INT4).
+- Quantization-Aware Training (QAT): Mensimulasikan keterbatasan presisi sejak proses pelatihan agar model beradaptasi dan mempertahankan akurasi optimal.
+- Structured & Unstructured Pruning: Menghapus neuron, bobot, atau kepala attention yang kontribusinya terhadap keluaran akhir sangat kecil.
+
+3. PENERAPAN & CONTOH NYATA
+------------------------------------------------------------------------
+1. Format kuantisasi 4-bit (seperti GGUF/AWQ) yang memungkinkan pengembang menjalankan model open-weight secara lokal di laptop.
+2. Pemangkasan jaringan visi komputer pada kamera pengawas pintar dan drone agar deteksi objek berjalan real-time.
+3. Optimalisasi server inferensi cloud untuk melayani dua hingga empat kali lebih banyak pengguna dengan jumlah GPU yang sama.
+
+4. MANFAAT & TANTANGAN UTAMA
+------------------------------------------------------------------------
+Manfaat & Peluang Utama:
+- Mengurangi kebutuhan memori VRAM hingga 50–75% sehingga menekan biaya perangkat keras secara drastis.
+- Mempercepat kecepatan generasi token dan menurunkan konsumsi listrik di cloud maupun perangkat edge.
+- Memperluas aksesibilitas AI bagi pelajar, peneliti independen, dan UMKM.
+
+Tantangan & Risiko Utama:
+- Kompresi terlalu agresif (misalnya di bawah 4-bit tanpa teknik khusus) dapat menurunkan ketajaman penalaran dan ketelitian fakta.
+- Tidak semua akselerator perangkat keras mendukung percepatan optimal untuk setiap format presisi rendah.
+- Memerlukan evaluasi menyeluruh setelah kompresi untuk memastikan kualitas tidak merosot pada kasus kritis.
+
+5. INTISARI UTAMA
+------------------------------------------------------------------------
+Quantization dan pruning adalah kunci demokratisasi AI—membawa kecerdasan kelas pusat data agar cukup ringan untuk dijalankan di mana saja.
+========================================================================

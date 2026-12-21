@@ -1,0 +1,41 @@
+========================================================================
+ARTIFICIAL INTELLIGENCE | TOPIK #71
+KATEGORI: Teknik Pelatihan, Data & Rekayasa AI
+========================================================================
+71. Data Preprocessing, Cleaning, dan Feature Engineering
+========================================================================
+
+1. PENGERTIAN & GAMBARAN UMUM
+------------------------------------------------------------------------
+Prinsip klasik ilmu komputer 'Garbage In, Garbage Out' berlaku mutlak di dunia AI: algoritma tercanggih sekalipun akan menghasilkan prediksi buruk jika diberi data yang kotor, duplikat, timpang, atau salah format. Dalam proyek AI dunia nyata, 60% hingga 80% waktu tim data justru dicurahkan pada persiapan data.
+
+Data preprocessing membersihkan dan menstandarkan data mentah, sedangkan feature engineering merancang variabel masukan baru yang lebih informatif agar algoritma dapat menangkap pola inti masalah jauh lebih mudah.
+
+2. CARA KERJA & KONSEP KUNCI
+------------------------------------------------------------------------
+- Data Cleaning & Imputasi: Menangani nilai kosong (missing values), menghapus data duplikat, memperbaiki kesalahan ketik, dan memeriksa pencilan ekstrem.
+- Normalisasi & Encoding: Menyamakan skala angka (standardization/min-max scaling) dan mengubah data kategori menjadi representasi numerik.
+- Feature Engineering & Selection: Menciptakan fitur turunan bermakna (misalnya rasio utang-pendapatan atau tren belanja 30 hari) serta membuang fitur tak relevan.
+
+3. PENERAPAN & CONTOH NYATA
+------------------------------------------------------------------------
+1. Pembuatan fitur 'frekuensi transaksi dalam 10 menit terakhir' yang jauh lebih ampuh mendeteksi penipuan kartu kredit daripada sekadar nominal tunggal.
+2. Deduplikasi dan penyaringan teks berkualitas rendah (boilerplate, spam) sebelum melatih model bahasa agar performa meningkat tajam.
+3. Penyeimbangan kelas data (SMOTE atau class weighting) pada deteksi penyakit langka agar model tidak selalu menebak 'sehat'.
+
+4. MANFAAT & TANTANGAN UTAMA
+------------------------------------------------------------------------
+Manfaat & Peluang Utama:
+- Peningkatan kualitas data sering kali memberikan lonjakan akurasi lebih besar dibandingkan mengganti algoritma yang lebih rumit.
+- Mempercepat konvergensi pelatihan dan menurunkan biaya komputasi berkat penghapusan derau.
+- Mengurangi risiko bias tersembunyi serta meningkatkan kestabilan model di lingkungan produksi.
+
+Tantangan & Risiko Utama:
+- Data dunia nyata di perusahaan sering tersebar di berbagai sistem terpisah dengan format tanggal, mata uang, dan definisi berbeda.
+- Kesalahan menerapkan preprocessing sebelum membagi data latih dan uji dapat menyebabkan data leakage.
+- Memerlukan pemahaman mendalam atas konteks bisnis, bukan sekadar keahlian statistik murni.
+
+5. INTISARI UTAMA
+------------------------------------------------------------------------
+Data yang bersih dan fitur yang tepat adalah keunggulan kompetitif sejati dalam proyek AI—model hebat selalu dibangun di atas fondasi data yang disiplin.
+========================================================================

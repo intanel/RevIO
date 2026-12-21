@@ -1,0 +1,41 @@
+========================================================================
+ARTIFICIAL INTELLIGENCE | TOPIK #7
+KATEGORI: Arsitektur, Model Mutakhir & AI Generatif
+========================================================================
+7. Context Window (Jendela Konteks) & Long-Context AI
+========================================================================
+
+1. PENGERTIAN & GAMBARAN UMUM
+------------------------------------------------------------------------
+Context window adalah kapasitas maksimum informasi—diukur dalam satuan token—yang dapat diterima, diingat, dan diproses oleh model AI dalam satu sesi interaksi sekaligus. Jika percakapan atau dokumen melebihi batas ini, bagian informasi paling awal akan terpotong atau terlupakan.
+
+Perkembangan riset efisiensi perhatian (attention) telah memperluas jendela konteks dari ribuan token menjadi ratusan ribu hingga jutaan token. Terobosan ini memungkinkan AI menganalisis seluruh buku, satu repositori kode lengkap, laporan keuangan tahunan, atau rekaman rapat berjam-jam dalam satu kali pemrosesan.
+
+2. CARA KERJA & KONSEP KUNCI
+------------------------------------------------------------------------
+- Ring Attention & FlashAttention: Optimasi matematis dan distribusi memori agar pemrosesan urutan token sangat panjang tidak meledakkan kebutuhan VRAM.
+- Positional Encoding Lanjutan (RoPE): Teknik pengkodean posisi token yang menjaga model tetap memahami urutan kalimat meski dokumen sangat panjang.
+- Context Caching: Menyimpan hasil pemrosesan dokumen besar yang sering dirujuk agar tidak perlu dihitung ulang di setiap pertanyaan.
+
+3. PENERAPAN & CONTOH NYATA
+------------------------------------------------------------------------
+1. Analisis uji tuntas (due diligence) ratusan halaman kontrak hukum sekaligus untuk menemukan klausul yang saling bertentangan.
+2. Pemahaman lintas berkas pada proyek pemrograman besar agar AI dapat melakukan refactoring yang konsisten di seluruh modul.
+3. Pencarian momen penting, kutipan, dan rangkuman aksi dari rekaman video kuliah atau rapat berdurasi beberapa jam.
+
+4. MANFAAT & TANTANGAN UTAMA
+------------------------------------------------------------------------
+Manfaat & Peluang Utama:
+- Menjaga keutuhan alur argumen dan hubungan antarbagian dokumen tanpa kehilangan konteks akibat pemotongan teks.
+- Menyederhanakan arsitektur aplikasi tertentu karena dokumen dapat langsung dimasukkan tanpa pipeline pencarian rumit.
+- Mendukung gaya belajar in-context learning dengan menyertakan puluhan contoh lengkap langsung di dalam prompt.
+
+Tantangan & Risiko Utama:
+- Fenomena 'lost in the middle', di mana akurasi penarikan detail terkadang menurun jika informasi terselip di tengah dokumen raksasa.
+- Biaya pemrosesan dan waktu tunggu awal (time-to-first-token) meningkat saat memproses ratusan ribu token sekaligus.
+- Tidak menggantikan kebutuhan basis data pencarian bila koleksi dokumen mencapai jutaan berkas.
+
+5. INTISARI UTAMA
+------------------------------------------------------------------------
+Long-context AI memberi kecerdasan buatan daya baca menyeluruh, mengubah cara profesional membedah dokumen raksasa dan basis kode kompleks.
+========================================================================

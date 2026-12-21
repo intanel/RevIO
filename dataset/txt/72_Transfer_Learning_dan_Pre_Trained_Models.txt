@@ -1,0 +1,41 @@
+========================================================================
+ARTIFICIAL INTELLIGENCE | TOPIK #72
+KATEGORI: Teknik Pelatihan, Data & Rekayasa AI
+========================================================================
+72. Transfer Learning dan Pre-Trained Models
+========================================================================
+
+1. PENGERTIAN & GAMBARAN UMUM
+------------------------------------------------------------------------
+Melatih model deep learning dari nol (from scratch) membutuhkan jutaan data dan ribuan jam GPU yang hanya mampu ditanggung segelintir institusi besar. Transfer Learning memecahkan hambatan ini dengan memanfaatkan pengetahuan dari model yang sudah dilatih sebelumnya (pre-trained model) pada tugas umum berskala besar, lalu mengadaptasinya untuk tugas spesifik baru.
+
+Analogi sederhananya seperti seseorang yang sudah mahir membaca dan memahami anatomi dasar: ia dapat belajar mengenali jenis penyakit baru jauh lebih cepat dibandingkan orang yang baru belajar mengenal huruf.
+
+2. CARA KERJA & KONSEP KUNCI
+------------------------------------------------------------------------
+- Pre-Trained Backbone: Memanfaatkan lapisan awal model yang telah belajar fitur universal (tepi/bentuk pada gambar atau struktur tata bahasa pada teks).
+- Feature Extraction (Frozen Layers): Membekukan bobot lapisan lama dan hanya melatih lapisan klasifikasi akhir menggunakan dataset kecil milik sendiri.
+- Domain Adaptation & Fine-Tuning: Membuka sebagian atau seluruh lapisan dengan learning rate kecil agar representasi model menyesuaikan karakteristik domain baru.
+
+3. PENERAPAN & CONTOH NYATA
+------------------------------------------------------------------------
+1. Mengadaptasi model visi komputer pra-latih ImageNet untuk mendeteksi hama daun kopi hanya dengan beberapa ribu foto lapangan.
+2. Mengambil model bahasa dasar multibahasa lalu mengadaptasinya menjadi asisten analisis kontrak hukum Indonesia.
+3. Menyesuaikan model pengenalan suara umum untuk mengenali terminologi medis spesifik pada catatan dokter di rumah sakit.
+
+4. MANFAAT & TANTANGAN UTAMA
+------------------------------------------------------------------------
+Manfaat & Peluang Utama:
+- Menghemat biaya komputasi, energi, dan waktu pengembangan secara ekstrem—dari bulan menjadi jam atau hari.
+- Mencapai akurasi tinggi meskipun dataset khusus yang dimiliki organisasi relatif terbatas.
+- Mendemokratisasi penerapan AI canggih bagi kampus, startup, dan perusahaan skala menengah.
+
+Tantangan & Risiko Utama:
+- Negative transfer: jika domain sumber terlalu berbeda dari domain target, pengetahuan lama justru bisa mengganggu kinerja.
+- Bias atau celah keamanan yang tertanam di dalam pre-trained model ikut terbawa ke aplikasi hilir jika tidak diaudit.
+- Pemilihan arsitektur dasar dan kepatuhan lisensi model pra-latih harus diperhatikan sejak awal.
+
+5. INTISARI UTAMA
+------------------------------------------------------------------------
+Transfer Learning adalah prinsip 'berdiri di bahu raksasa' versi AI—memungkinkan inovasi cepat dengan membangun di atas pengetahuan yang telah terlatih.
+========================================================================

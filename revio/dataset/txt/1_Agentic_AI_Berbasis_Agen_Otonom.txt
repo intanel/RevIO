@@ -1,0 +1,42 @@
+========================================================================
+ARTIFICIAL INTELLIGENCE | TOPIK #1
+KATEGORI: Arsitektur, Model Mutakhir & AI Generatif
+========================================================================
+1. Agentic AI (AI Berbasis Agen Otonom)
+========================================================================
+
+1. PENGERTIAN & GAMBARAN UMUM
+------------------------------------------------------------------------
+Agentic AI menandai pergeseran paradigma dari sistem AI pasif yang hanya merespons satu perintah menjadi agen otonom yang mampu menetapkan sub-tujuan, merancang rencana kerja, dan mengeksekusi tindakan secara berurutan. Berbeda dari chatbot tradisional, agen AI dapat berinteraksi langsung dengan perangkat lunak eksternal, mencari informasi terbaru, memeriksa hasil kerjanya sendiri, dan memperbaiki kesalahan sebelum menyerahkan keluaran akhir.
+
+Dalam praktik modern, sistem agentic sering bekerja dalam arsitektur multi-agen, di mana beberapa agen dengan peran spesifik—seperti periset, penulis kode, dan penguji kualitas—saling berkolaborasi menyelesaikan proyek kompleks. Pendekatan ini membuka peluang otomatisasi alur kerja tingkat tinggi lintas departemen.
+
+2. CARA KERJA & KONSEP KUNCI
+------------------------------------------------------------------------
+- Perencanaan (Planning): Memecah tujuan besar menjadi serangkaian langkah operasional yang terukur dan berurutan.
+- Penggunaan Alat (Tool Use): Memanggil API, peramban web, basis data, atau skrip eksekusi untuk mengambil data dan menjalankan aksi nyata.
+- Memori Jangka Pendek & Panjang: Menyimpan riwayat langkah, preferensi pengguna, dan konteks proyek agar keputusan tetap konsisten.
+- Refleksi & Evaluasi Mandiri: Memeriksa apakah keluaran sudah memenuhi kriteria, lalu mengulang atau mengoreksi langkah bila ditemukan galat.
+
+3. PENERAPAN & CONTOH NYATA
+------------------------------------------------------------------------
+1. Agen pengembangan perangkat lunak yang membaca laporan bug, mengedit kode di repositori, menjalankan pengujian otomatis, dan mengajukan pull request.
+2. Agen layanan pelanggan yang tidak hanya menjawab pertanyaan, tetapi langsung memverifikasi pesanan, memproses pengembalian dana, dan memperbarui tiket CRM.
+3. Agen riset pasar yang mengumpulkan data kompetitor dari berbagai sumber, menyusun tabel perbandingan, dan merangkum laporan eksekutif secara terjadwal.
+
+4. MANFAAT & TANTANGAN UTAMA
+------------------------------------------------------------------------
+Manfaat & Peluang Utama:
+- Mengotomatisasi alur kerja multi-tahap dari awal hingga akhir tanpa intervensi manual di tiap langkah.
+- Meningkatkan produktivitas tim secara signifikan pada tugas operasional dan analitis yang berulang.
+- Mampu beradaptasi terhadap perubahan kondisi atau galat teknis di tengah proses eksekusi.
+
+Tantangan & Risiko Utama:
+- Risiko kesalahan berantai jika agen mengambil keputusan keliru pada tahap awal tanpa pengawasan.
+- Kebutuhan sistem izin akses dan sandbox ketat untuk mencegah tindakan merusak pada sistem produksi.
+- Biaya token dan latensi yang lebih tinggi akibat banyak siklus pemanggilan model dalam satu tugas.
+
+5. INTISARI UTAMA
+------------------------------------------------------------------------
+Agentic AI mengubah AI dari sekadar alat penjawab pertanyaan menjadi rekan eksekutor yang mampu menyelesaikan pekerjaan nyata, asalkan dilengkapi pagar pengaman dan pengawasan manusia yang tepat.
+========================================================================

@@ -1,0 +1,41 @@
+========================================================================
+ARTIFICIAL INTELLIGENCE | TOPIK #98
+KATEGORI: Riset Frontier & Spesialisasi AI Masa Depan
+========================================================================
+98. Continual Learning dan Pencegahan Catastrophic Forgetting
+========================================================================
+
+1. PENGERTIAN & GAMBARAN UMUM
+------------------------------------------------------------------------
+Manusia belajar secara berkelanjutan sepanjang hidup: ketika kita mempelajari bahasa baru atau cara memakai perangkat baru, kita tidak serta-merta melupakan cara mengendarai sepeda atau berhitung. Sebaliknya, sebagian besar jaringan saraf buatan saat ini bersifat statis setelah pelatihan selesai.
+
+Jika sebuah model AI dilatih ulang hanya dengan data tugas baru, bobot jaringannya tertimpa sehingga kemampuan pada tugas lama merosot tajam—sebuah fenomena bernama Catastrophic Forgetting. Continual Learning (Lifelong Learning) adalah bidang riset untuk memecahkan keterbatasan fundamental ini.
+
+2. CARA KERJA & KONSEP KUNCI
+------------------------------------------------------------------------
+- Regularisasi Bobot Penting (EWC): Mengidentifikasi parameter yang paling vital bagi tugas lama dan membatasi perubahannya saat mempelajari informasi baru.
+- Experience Replay (Memori Ulang): Menyimpan sebagian kecil contoh data lama (atau membangkitkan data sintetis lama) untuk dicampur bersama data baru selama pembaruan.
+- Arsitektur Modular & Adaptor Dinamis: Menambahkan modul atau cabang parameter khusus untuk keahlian baru tanpa mengganggu bobot inti yang sudah mapan.
+
+3. PENERAPAN & CONTOH NYATA
+------------------------------------------------------------------------
+1. Robot rumah tangga dan industri yang terus belajar mengenali perabotan, tata letak ruangan, serta kebiasaan penghuni baru dari waktu ke waktu.
+2. Sistem deteksi penipuan dan keamanan siber yang terus beradaptasi terhadap modus serangan baru tanpa melupakan pola serangan lama.
+3. Asisten AI personal masa depan yang benar-benar bertumbuh memahami proyek, terminologi, dan gaya kerja penggunanya lintas tahun.
+
+4. MANFAAT & TANTANGAN UTAMA
+------------------------------------------------------------------------
+Manfaat & Peluang Utama:
+- Menghilangkan kebutuhan melatih ulang model dari nol yang sangat mahal setiap kali ada pembaruan pengetahuan atau perubahan lingkungan.
+- Memungkinkan adaptasi personalisasi sejati pada perangkat edge dan robotika dunia nyata.
+- Menjadi salah satu syarat kunci menuju kecerdasan buatan yang lebih fleksibel dan menyerupai pembelajaran alami.
+
+Tantangan & Risiko Utama:
+- Dilema stabilitas-plastisitas (stability-plasticity dilemma): terlalu kaku membuat model sulit belajar hal baru, terlalu lentur membuatnya cepat lupa hal lama.
+- Penyimpanan data lama pada teknik replay berbenturan dengan batasan memori serta aturan penghapusan data privasi (right to be forgotten).
+- Risiko mengabadikan kesalahan atau informasi beracun jika model belajar terus-menerus di dunia nyata tanpa penyaringan ketat.
+
+5. INTISARI UTAMA
+------------------------------------------------------------------------
+Continual Learning adalah kunci mengubah AI dari snapshot pengetahuan yang cepat usang menjadi sistem pembelajar sejati yang terus bertumbuh bersama perubahan dunia.
+========================================================================

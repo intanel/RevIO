@@ -1,0 +1,41 @@
+========================================================================
+ARTIFICIAL INTELLIGENCE | TOPIK #19
+KATEGORI: Infrastruktur, Hardware & Ekosistem AI
+========================================================================
+19. Neuromorphic Computing (Komputasi Neuromorfik)
+========================================================================
+
+1. PENGERTIAN & GAMBARAN UMUM
+------------------------------------------------------------------------
+Otak manusia mampu melakukan penalaran kompleks, persepsi sensorik, dan pembelajaran adaptif hanya dengan daya sekitar 20 watt—jauh lebih hemat dibandingkan klaster GPU yang menyedot ribuan hingga jutaan watt. Neuromorphic computing berusaha meniru efisiensi biologis ini dengan merancang perangkat keras yang bekerja seperti jaringan neuron dan sinapsis.
+
+Berbeda dari arsitektur komputer konvensional (Von Neumann) yang memisahkan memori dan prosesor serta bekerja berbasis detak jam (clock), chip neuromorfik menyatukan memori dengan komputasi dan hanya aktif saat menerima lonjakan sinyal (spikes).
+
+2. CARA KERJA & KONSEP KUNCI
+------------------------------------------------------------------------
+- Spiking Neural Networks (SNN): Model jaringan saraf yang mengirimkan informasi melalui pulsa listrik diskret berbasis waktu, bukan perhitungan kontinu setiap saat.
+- Event-Driven Processing: Neuron perangkat keras tetap diam (nyaris tanpa daya) hingga terjadi perubahan sinyal nyata dari sensor.
+- In-Memory Computing: Menghilangkan kemacetan perpindahan data antara memori dan unit hitung dengan memproses sinyal langsung di lokasi sinapsis elektronik.
+
+3. PENERAPAN & CONTOH NYATA
+------------------------------------------------------------------------
+1. Sensor penglihatan berbasis kejadian (event cameras) pada drone otonom yang mampu menghindari rintangan berkecepatan tinggi dengan daya baterai minimal.
+2. Prostetik bionik dan implan medis pintar yang memproses sinyal saraf secara real-time dengan panas perangkat sangat rendah.
+3. Sensor akustik dan getaran di lingkungan industri terpencil untuk mendeteksi anomali mesin selama berbulan-bulan tanpa pengisian daya.
+
+4. MANFAAT & TANTANGAN UTAMA
+------------------------------------------------------------------------
+Manfaat & Peluang Utama:
+- Efisiensi energi ratusan hingga ribuan kali lebih baik pada pemrosesan sinyal sensorik berbasis kejadian.
+- Latensi respons mikrodetik karena sinyal langsung diproses begitu perubahan terjadi tanpa menunggu frame penuh.
+- Potensi pembelajaran adaptif langsung di perangkat keras (on-chip learning).
+
+Tantangan & Risiko Utama:
+- Algoritma pelatihan untuk Spiking Neural Networks belum sematang dan semudah backpropagation pada deep learning konvensional.
+- Ekosistem perangkat lunak, kompiler, dan jumlah pengembangnya masih terbatas pada kalangan riset dan industri spesialis.
+- Belum dirancang untuk menggantikan GPU pada pelatihan model bahasa besar (LLM) secara langsung.
+
+5. INTISARI UTAMA
+------------------------------------------------------------------------
+Komputasi neuromorfik membuka jalan bagi generasi perangkat keras AI masa depan yang terinspirasi biologi—ultra-hemat energi, seketika, dan sangat cocok untuk robotika serta sensor cerdas.
+========================================================================

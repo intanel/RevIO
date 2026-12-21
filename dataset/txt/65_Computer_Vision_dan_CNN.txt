@@ -1,0 +1,15 @@
+ARTIFICIAL INTELLIGENCE | TOPIK #65
+KATEGORI: Pemrosesan Bahasa Alami (NLP) & Visi Komputer
+
+65. Computer Vision dan Convolutional Neural Networks (CNN)
+
+
+1. PENGERTIAN & GAMBARAN UMUM
+Computer Vision adalah cabang kecerdasan buatan yang memungkinkan mesin 'melihat' dan menafsirkan informasi bermakna dari citra digital serta video. Lompatan besar di bidang ini dipelopori oleh Convolutional Neural Networks (CNN), arsitektur jaringan saraf yang dirancang khusus untuk memproses struktur kisi piksel dua dimensi.
+
+Meski Vision Transformer (ViT) kini banyak bersaing pada skala data raksasa, CNN dan arsitektur hibrida tetap menjadi andalan utama di perangkat edge, kamera industri, dan sistem real-time berkat efisiensi komputasinya.
+
+2. CARA KERJA & KONSEP KUNCI
+- Lapisan Konvolusi (Convolutional Layers): Menggeser filter matematis kecil melintasi gambar untuk mendeteksi fitur lokal seperti garis tepi, sudut, dan tekstur.
+- Pooling & Invariansi Spasial: Merangkum peta fitur agar model tetap mengenali objek meskipun posisinya bergeser, diperbesar, atau sedikit miring.
+- Hierarki Fitur Visual: Lapisan awal mengenali warna dan tepi, lapisan tengah mengenali bentuk (mata, roda), dan lapisan akhir mengenali objek utuh.

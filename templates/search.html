@@ -1,0 +1,368 @@
+{% extends "base.html" %}
+{% block title %}{% if query %}Hasil Pencarian: {{ query }} — RevIO{% else %}RevIO — Aplikasi Temu Balik Dokumen{% endif %}{% endblock %}
+{% block body_class %}{% if not result %}is-search-hero-page{% endif %}{% endblock %}
+{% block page_class %}{% if not result %}page-content-search-only{% endif %}{% endblock %}
+
+{% block head_extra %}
+{% if not result %}
+<script type="importmap">
+{
+    "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+    }
+}
+</script>
+{% endif %}
+{% endblock %}
+
+{% block content %}
+<section id="beranda" class="{% if result %}search-workspace-compact{% else %}search-hero-stage{% endif %}">
+    <div class="{% if result %}container{% else %}search-hero-inner{% endif %}">
+        {% if not result %}
+        <div class="hero-split-header landing-reveal">
+            <div id="revio3dStage" class="hero-3d-stage-clean"
+                data-model-url="{{ url_for('static', filename='assets/3d/revio_logo3.glb', v=1) }}"
+                data-bg-color="#EEF4FD"
+                aria-label="Logo 3D RevIO">
+                <img class="hero-fallback-png" src="{{ url_for('static', filename='assets/3d/revio_logo.png', v=2) }}"
+                    alt="Logo 3D RevIO" width="210" height="210">
+            </div>
+
+            <div class="hero-copy">
+                <h1 class="hero-headline">Temukan Dokumen yang Anda Butuhkan</h1>
+                <p class="hero-lead">
+                    Cari informasi dari kumpulan dokumen berbahasa Indonesia berdasarkan tingkat kemiripan
+                    isi menggunakan Nazief-Adriani, TF-IDF, Vector Space Model, dan Cosine Similarity.
+                </p>
+            </div>
+        </div>
+
+        <div class="search-panel-card landing-reveal landing-delay-1">
+            <div class="search-panel-top">
+                <div class="search-panel-heading">
+                    <span class="search-panel-icon" aria-hidden="true">
+                        <i class="bi bi-search"></i>
+                    </span>
+                    <div>
+                        <h2 class="search-panel-title">Pencarian Dokumen</h2>
+                        <p class="search-panel-desc">Masukkan kata atau frasa untuk menghitung relevansi terhadap seluruh koleksi dokumen.</p>
+                    </div>
+                </div>
+                <div class="search-panel-stats" aria-label="Statistik dataset aktual">
+                    <span class="stat-pill is-total">
+                        Total <strong data-count-target="{{ overview.counts.all }}">{{ overview.counts.all }}</strong>
+                    </span>
+                    <span class="stat-pill">
+                        PDF <strong data-count-target="{{ overview.counts.pdf }}">{{ overview.counts.pdf }}</strong>
+                    </span>
+                    <span class="stat-pill">
+                        DOCX <strong data-count-target="{{ overview.counts.docx }}">{{ overview.counts.docx }}</strong>
+                    </span>
+                    <span class="stat-pill">
+                        TXT <strong data-count-target="{{ overview.counts.txt }}">{{ overview.counts.txt }}</strong>
+                    </span>
+                </div>
+            </div>
+
+            <form id="searchForm" class="search-panel-form" method="get" action="{{ url_for('web.search') }}">
+                <label class="visually-hidden" for="queryInput">Kata kunci pencarian</label>
+                <div class="search-input-wrap">
+                    <i class="bi bi-search search-input-icon" aria-hidden="true"></i>
+                    <input id="queryInput" class="search-input" type="search" name="q" value="{{ query }}"
+                        placeholder="Masukkan kata atau frasa yang ingin dicari..." autocomplete="off"
+                        data-autofocus="true" required>
+                </div>
+                <div class="search-actions">
+                    <button id="clearQueryBtn" type="button" class="btn btn-secondary">
+                        <i class="bi bi-x-lg" aria-hidden="true"></i>
+                        <span>Hapus</span>
+                    </button>
+                    <button id="searchSubmitBtn" type="submit" class="btn btn-primary">
+                        <span class="default-state">
+                            <i class="bi bi-search" aria-hidden="true"></i>
+                            <span>Cari Dokumen</span>
+                        </span>
+                        <span class="loading-state">
+                            <span class="spinner-ring" aria-hidden="true"></span>
+                            <span>Sedang Memproses...</span>
+                        </span>
+                    </button>
+                </div>
+            </form>
+
+            <div id="searchLoadingBanner" class="search-loading-banner" role="status" aria-live="polite">
+                <span class="spinner-ring" aria-hidden="true"></span>
+                <span>Sedang Memproses kata kunci, stemming Nazief-Adriani, pembobotan TF-IDF, dan perhitungan Cosine Similarity...</span>
+            </div>
+        </div>
+        {% else %}
+        <div class="search-panel-card is-compact">
+            <div class="search-panel-top">
+                <div class="search-panel-heading">
+                    <span class="search-panel-icon" aria-hidden="true">
+                        <i class="bi bi-search"></i>
+                    </span>
+                    <div>
+                        <h1 class="search-panel-title">Pencarian Dokumen RevIO</h1>
+                        <p class="search-panel-desc">Menelusuri dokumen berbahasa Indonesia berdasarkan tingkat kemiripan tertinggi.</p>
+                    </div>
+                </div>
+                <div class="search-panel-stats" aria-label="Statistik dataset aktual">
+                    <span class="stat-pill is-total">Total <strong>{{ overview.counts.all }}</strong></span>
+                    <span class="stat-pill">PDF <strong>{{ overview.counts.pdf }}</strong></span>
+                    <span class="stat-pill">DOCX <strong>{{ overview.counts.docx }}</strong></span>
+                    <span class="stat-pill">TXT <strong>{{ overview.counts.txt }}</strong></span>
+                </div>
+            </div>
+
+            <form id="searchForm" class="search-panel-form" method="get" action="{{ url_for('web.search') }}">
+                <label class="visually-hidden" for="queryInput">Kata kunci pencarian</label>
+                <div class="search-input-wrap">
+                    <i class="bi bi-search search-input-icon" aria-hidden="true"></i>
+                    <input id="queryInput" class="search-input" type="search" name="q" value="{{ query }}"
+                        placeholder="Masukkan kata atau frasa yang ingin dicari..." autocomplete="off"
+                        data-autofocus="false" required>
+                </div>
+                <div class="search-actions">
+                    <button id="clearQueryBtn" type="button" class="btn btn-secondary">
+                        <i class="bi bi-x-lg" aria-hidden="true"></i>
+                        <span>Hapus</span>
+                    </button>
+                    <button id="searchSubmitBtn" type="submit" class="btn btn-primary">
+                        <span class="default-state">
+                            <i class="bi bi-search" aria-hidden="true"></i>
+                            <span>Cari Dokumen</span>
+                        </span>
+                        <span class="loading-state">
+                            <span class="spinner-ring" aria-hidden="true"></span>
+                            <span>Sedang Memproses...</span>
+                        </span>
+                    </button>
+                </div>
+            </form>
+
+            <div id="searchLoadingBanner" class="search-loading-banner" role="status" aria-live="polite">
+                <span class="spinner-ring" aria-hidden="true"></span>
+                <span>Sedang Memproses kata kunci, stemming Nazief-Adriani, pembobotan TF-IDF, dan perhitungan Cosine Similarity...</span>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+{% if result %}
+<section id="hasil-pencarian" class="container section-block" aria-live="polite">
+    <div class="collection-sheet">
+        <div class="collection-sheet-head">
+            <div>
+                <h2 class="collection-sheet-title">Hasil Pencarian</h2>
+                <p class="collection-sheet-subtitle">
+                    Peringkat dokumen berdasarkan nilai Cosine Similarity tertinggi. Buka dokumen untuk melihat rincian TF-IDF.
+                </p>
+            </div>
+            {% if result.all_document_scores %}
+            <a href="#analisis-kemiripan" class="btn btn-secondary btn-sm">
+                <i class="bi bi-bar-chart-line" aria-hidden="true"></i>
+                <span>Analisis Kemiripan Dokumen</span>
+            </a>
+            {% endif %}
+        </div>
+
+        <div class="search-panel-stats result-telemetry-pills">
+            <span class="stat-pill is-total">Kata kunci: <strong>“{{ result.query }}”</strong></span>
+            <span class="stat-pill">Dokumen diproses: <strong>{{ result.valid_documents }} / {{ result.total_documents }}</strong></span>
+            <span class="stat-pill">Jumlah hasil: <strong>{{ result.total_matches }}</strong> dokumen</span>
+            <span class="stat-pill">Waktu pencarian: <strong>{{ result.search_time_seconds|num_id(3) }} detik</strong> ({{ result.search_time_ms|num_id(2) }} ms)</span>
+        </div>
+
+        {% if result.query_preprocessing %}
+        <div class="query-pipeline-cards" aria-label="Tahapan pengolahan kata kunci">
+            <div class="pipeline-card">
+                <div class="pipeline-step-head">
+                    <span class="pipeline-step-num">01</span>
+                    <span class="pipeline-step-label">Case Folding</span>
+                </div>
+                <span class="pipeline-step-val">{{ result.query_preprocessing.case_folded or "-" }}</span>
+            </div>
+            <div class="pipeline-card">
+                <div class="pipeline-step-head">
+                    <span class="pipeline-step-num">02</span>
+                    <span class="pipeline-step-label">Tokenizing (<span class="num-font">{{ result.query_preprocessing.tokens_before_filtering|length }}</span>)</span>
+                </div>
+                <span class="pipeline-step-val">{{ result.query_preprocessing.tokens_before_filtering|join(", ") or "-" }}</span>
+            </div>
+            <div class="pipeline-card">
+                <div class="pipeline-step-head">
+                    <span class="pipeline-step-num">03</span>
+                    <span class="pipeline-step-label">Filtering (<span class="num-font">{{ result.query_preprocessing.tokens_after_filtering|length }}</span>)</span>
+                </div>
+                <span class="pipeline-step-val">{{ result.query_preprocessing.tokens_after_filtering|join(", ") or "-" }}</span>
+                {% if result.query_preprocessing.removed_stopwords %}
+                <span class="pipeline-removed-note">Dihapus: {{ result.query_preprocessing.removed_stopwords|join(", ") }}</span>
+                {% endif %}
+            </div>
+            <div class="pipeline-card">
+                <div class="pipeline-step-head">
+                    <span class="pipeline-step-num">04</span>
+                    <span class="pipeline-step-label">Stemming (<span class="num-font">{{ result.query_preprocessing.stemmed_tokens|length }}</span>)</span>
+                </div>
+                <span class="pipeline-step-val">{{ result.query_preprocessing.stemmed_tokens|join(", ") or "-" }}</span>
+            </div>
+        </div>
+        {% endif %}
+
+        {% if result.errors %}
+        <div class="alert-box alert-warning collection-alert" role="status">
+            <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
+            <span><strong class="num-font">{{ result.errors|length }}</strong> dokumen pada dataset gagal dibaca dan dilewati selama proses pencarian.</span>
+        </div>
+        {% endif %}
+
+        {% if result.results %}
+        <div class="collection-toolbar">
+            <div class="toolbar-left">
+                <div class="filter-group" role="group" aria-label="Filter format hasil pencarian">
+                    <button type="button" class="filter-btn is-active" data-result-format="all">Semua (<span
+                            class="num-font">{{ result.results|length }}</span>)</button>
+                    <button type="button" class="filter-btn" data-result-format="pdf">PDF</button>
+                    <button type="button" class="filter-btn" data-result-format="docx">DOCX</button>
+                    <button type="button" class="filter-btn" data-result-format="txt">TXT</button>
+                </div>
+            </div>
+            <span id="resultsDisplayInfo" class="toolbar-info">
+                Menampilkan 1–{{ [10, result.results|length]|min }} dari {{ result.results|length }} hasil
+            </span>
+        </div>
+
+        <div class="result-list" id="searchResultsList" role="list" aria-label="Daftar hasil pencarian">
+            {% for doc in result.results[:10] %}
+            <article class="result-row-card" role="listitem">
+                <div class="result-row-rank">
+                    <span class="rank-num">#{{ doc.rank }}</span>
+                    {% if doc.rank <= 3 %}
+                    <span class="rank-top-badge rank-top-{{ doc.rank }}">Peringkat {{ doc.rank }}</span>
+                    {% endif %}
+                </div>
+
+                <div class="result-row-doc">
+                    <span class="collection-row-name">{{ doc.name }}</span>
+                    {% if doc.snippet %}
+                    <span class="doc-snippet-sub">{{ doc.snippet }}</span>
+                    {% endif %}
+                </div>
+
+                <div class="result-row-format">
+                    <span class="format-badge format-{{ doc.format|lower }}">{{ doc.format }}</span>
+                </div>
+
+                <div class="result-row-sim">
+                    <div class="sim-top">
+                        <span class="sim-percent">{{ doc.similarity_percent|num_id(2) }}%</span>
+                        <span class="sim-cosine num-font">{{ doc.similarity|num_id(4) }}</span>
+                    </div>
+                    <div class="progress-track" role="progressbar" aria-label="Nilai kemiripan {{ doc.name }}"
+                        aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ doc.similarity_percent }}">
+                        <span class="progress-fill" data-progress-width="{{ doc.similarity_percent }}"></span>
+                    </div>
+                </div>
+
+                <div class="result-row-actions">
+                    <a class="btn btn-navy btn-sm"
+                        href="{{ url_for('web.document_detail', path=doc.relative_path, q=result.query, from='search') }}">
+                        Buka Dokumen
+                    </a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+
+        <div class="pagination-bar collection-pagination" id="resultsPaginationBar">
+            <span class="toolbar-info" id="resultsPageSummary">Halaman 1</span>
+            <div class="pagination-controls" id="resultsPaginationControls"></div>
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <div class="empty-icon">
+                <i class="bi bi-search" aria-hidden="true"></i>
+            </div>
+            <h3>Tidak ditemukan dokumen yang sesuai dengan kata kunci Anda.</h3>
+            {% if result.message and result.message != "Tidak ditemukan dokumen yang sesuai dengan kata kunci Anda." %}
+            <p>{{ result.message }}</p>
+            {% else %}
+            <p>Coba gunakan kata kunci yang lebih umum atau periksa ejaan istilah yang dicari.</p>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+{% if result.all_document_scores %}
+<section id="analisis-kemiripan" class="container section-block">
+    <div class="collection-sheet">
+        <div class="collection-sheet-head">
+            <div>
+                <h2 class="collection-sheet-title">Analisis Kemiripan Dokumen</h2>
+                <p class="collection-sheet-subtitle">
+                    Perbandingan skor Cosine Similarity antara kata kunci “{{ result.query }}” dan dokumen dalam korpus.
+                </p>
+            </div>
+        </div>
+
+        <div class="collection-toolbar">
+            <div class="toolbar-left">
+                <div class="filter-group" role="group" aria-label="Cakupan dokumen analisis kemiripan">
+                    <button type="button" class="filter-btn{% if result.total_matches > 0 %} is-active{% endif %}"
+                        data-sim-scope="relevant">
+                        Dokumen Relevan (<span class="num-font">{{ result.total_matches }}</span>)
+                    </button>
+                    <button type="button" class="filter-btn{% if result.total_matches == 0 %} is-active{% endif %}"
+                        data-sim-scope="all">
+                        Semua Dokumen (<span class="num-font">{{ result.all_document_scores|length }}</span>)
+                    </button>
+                </div>
+            </div>
+            <span id="similarityDisplayInfo" class="toolbar-info"></span>
+        </div>
+
+        <div class="similarity-soft-panel">
+            <div class="chart-header-row">
+                <h3 class="chart-title">Grafik Batang Horizontal</h3>
+                <span class="toolbar-info">Urut nilai tertinggi</span>
+            </div>
+            <div class="bar-chart-list" id="similarityChartList">
+                {% set initial_scores = result.all_document_scores[:10] if result.total_matches == 0 else
+                (result.all_document_scores | selectattr("similarity", "gt", 0) | list)[:10] %}
+                {% for item in initial_scores %}
+                <div class="bar-chart-row">
+                    <span class="bar-chart-label" title="{{ item.name }}">{{ item.name }}</span>
+                    <div class="bar-chart-track">
+                        <div class="bar-chart-fill{% if loop.first and item.similarity > 0 %} is-top{% endif %}"
+                            data-bar-width="{{ item.similarity_percent }}"></div>
+                    </div>
+                    <span class="bar-chart-value">{{ item.similarity_percent|num_id(2) }}% <small class="bar-chart-cos">({{ item.similarity|num_id(4) }})</small></span>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="pagination-bar collection-pagination" id="similarityPaginationBar">
+            <span class="toolbar-info" id="similarityPageSummary">Halaman 1</span>
+            <div class="pagination-controls" id="similarityPaginationControls"></div>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<textarea id="searchResultsData" hidden>{{ result.results | tojson }}</textarea>
+<textarea id="similarityScoresData" hidden>{{ result.all_document_scores | tojson }}</textarea>
+<textarea id="activeQueryData" hidden>{{ result.query | tojson }}</textarea>
+{% endif %}
+{% endblock %}
+
+{% block page_scripts %}
+<script src="{{ url_for('static', filename='js/search.js', v=61) }}" defer></script>
+{% if not result %}
+<script type="module" src="{{ url_for('static', filename='js/revio-3d.js', v=10) }}"></script>
+{% endif %}
+{% endblock %}

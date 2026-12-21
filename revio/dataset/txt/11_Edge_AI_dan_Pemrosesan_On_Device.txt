@@ -1,0 +1,41 @@
+========================================================================
+ARTIFICIAL INTELLIGENCE | TOPIK #11
+KATEGORI: Infrastruktur, Hardware & Ekosistem AI
+========================================================================
+11. Edge AI & Pemrosesan On-Device
+========================================================================
+
+1. PENGERTIAN & GAMBARAN UMUM
+------------------------------------------------------------------------
+Edge AI adalah paradigma di mana pemrosesan dan inferensi kecerdasan buatan dilakukan langsung di perangkat ujung (edge devices)—seperti ponsel pintar, jam tangan pintar, kamera industri, kendaraan, dan sensor IoT—alih-alih mengirim seluruh data mentah ke server cloud.
+
+Pendekatan ini melengkapi arsitektur cloud dengan menciptakan model hibrida: tugas cepat dan sensitif privasi diproses langsung di perangkat, sementara analisis berat berskala besar tetap memanfaatkan komputasi awan.
+
+2. CARA KERJA & KONSEP KUNCI
+------------------------------------------------------------------------
+- Akselerator Lokal (NPU/DSP): Chip khusus hemat daya yang tertanam pada prosesor perangkat untuk menjalankan operasi matriks AI secara efisien.
+- Runtime Ringan: Kerangka kerja seperti ONNX Runtime, LiteRT, atau Core ML yang mengoptimalkan eksekusi model sesuai arsitektur perangkat.
+- Hybrid Cloud-Edge Routing: Mekanisme cerdas yang memutuskan apakah suatu permintaan cukup diselesaikan secara lokal atau perlu diteruskan ke cloud.
+
+3. PENERAPAN & CONTOH NYATA
+------------------------------------------------------------------------
+1. Penerjemahan percakapan langsung, transkripsi suara, dan penyuntingan foto cerdas di ponsel pintar meski dalam mode pesawat.
+2. Kamera pabrik yang mendeteksi cacat produk pada ban berjalan berkecepatan tinggi dalam hitungan milidetik.
+3. Perangkat pemantau kesehatan wearable yang mendeteksi detak jantung tidak teratur secara kontinu tanpa jeda jaringan.
+
+4. MANFAAT & TANTANGAN UTAMA
+------------------------------------------------------------------------
+Manfaat & Peluang Utama:
+- Latensi ultra-rendah karena data tidak perlu menempuh perjalanan pulang-pergi melalui jaringan internet.
+- Privasi lebih kuat karena foto, suara, dan data biometrik tetap tersimpan di perangkat pemiliknya.
+- Tetap berfungsi andal di wilayah terpencil atau kondisi jaringan tidak stabil serta menghemat biaya bandwidth cloud.
+
+Tantangan & Risiko Utama:
+- Keterbatasan memori RAM, kapasitas baterai, dan disipasi panas membatasi ukuran model yang dapat dijalankan.
+- Pembaruan model ke jutaan perangkat tersebar dengan spesifikasi beragam lebih menantang dibandingkan pembaruan server pusat.
+- Keamanan fisik perangkat untuk mencegah pembongkaran (reverse engineering) model proprietary.
+
+5. INTISARI UTAMA
+------------------------------------------------------------------------
+Edge AI menghadirkan kecerdasan buatan yang instan, privat, dan selalu siap sedia—menjadikan perangkat sehari-hari benar-benar pintar secara mandiri.
+========================================================================

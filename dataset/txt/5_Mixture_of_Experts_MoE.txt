@@ -1,0 +1,41 @@
+========================================================================
+ARTIFICIAL INTELLIGENCE | TOPIK #5
+KATEGORI: Arsitektur, Model Mutakhir & AI Generatif
+========================================================================
+5. Mixture of Experts (MoE)
+========================================================================
+
+1. PENGERTIAN & GAMBARAN UMUM
+------------------------------------------------------------------------
+Mixture of Experts (MoE) adalah pendekatan arsitektur jaringan saraf yang memecah satu model raksasa menjadi banyak sub-jaringan spesialis yang disebut 'experts'. Alih-alih mengaktifkan seluruh ratusan miliar parameter untuk setiap kata yang diproses, sebuah komponen pengarah (router) hanya memilih beberapa expert paling relevan untuk menangani setiap token.
+
+Dengan prinsip aktivasi jarang (sparse activation), MoE memungkinkan pengembang membangun model berkapasitas pengetahuan sangat luas namun tetap cepat dan hemat energi saat melayani pengguna di dunia nyata.
+
+2. CARA KERJA & KONSEP KUNCI
+------------------------------------------------------------------------
+- Gating Network / Router: Jaringan ringan yang menilai setiap token input dan menentukan expert mana yang paling cocok memprosesnya.
+- Sparse Activation: Hanya sebagian kecil dari total parameter (misalnya 10–20%) yang aktif pada satu waktu inferensi.
+- Load Balancing: Mekanisme penyeimbangan selama pelatihan agar semua expert terlatih merata dan tidak menumpuk pada segelintir sub-jaringan saja.
+
+3. PENERAPAN & CONTOH NYATA
+------------------------------------------------------------------------
+1. Model bahasa frontier modern yang memiliki total ratusan miliar parameter tetapi kecepatan responsnya setara model berukuran menengah.
+2. Sistem AI multibahasa di mana sub-jaringan berbeda secara alami mengkhususkan diri pada struktur bahasa, pemrograman, atau penalaran matematis.
+3. Layanan API AI skala besar yang melayani jutaan permintaan per menit dengan biaya komputasi per token yang kompetitif.
+
+4. MANFAAT & TANTANGAN UTAMA
+------------------------------------------------------------------------
+Manfaat & Peluang Utama:
+- Kecepatan inferensi jauh lebih tinggi dibandingkan model padat (dense model) dengan jumlah total parameter setara.
+- Efisiensi biaya pelatihan dan operasional pusat data yang jauh lebih baik pada skala besar.
+- Skalabilitas kapasitas pengetahuan tanpa membuat latensi pengguna melonjak secara proporsional.
+
+Tantangan & Risiko Utama:
+- Tetap membutuhkan kapasitas memori VRAM besar untuk memuat seluruh parameter expert ke dalam GPU.
+- Lebih rumit untuk dilatih dan di-fine-tune secara stabil dibandingkan arsitektur dense tradisional.
+- Memerlukan strategi komunikasi antar-GPU (expert parallelism) yang sangat cepat pada klaster komputasi.
+
+5. INTISARI UTAMA
+------------------------------------------------------------------------
+Mixture of Experts membuktikan bahwa kecerdasan berskala besar tidak harus boros komputasi—kuncinya adalah mengaktifkan keahlian yang tepat pada saat yang tepat.
+========================================================================

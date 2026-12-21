@@ -1,0 +1,41 @@
+========================================================================
+ARTIFICIAL INTELLIGENCE | TOPIK #15
+KATEGORI: Infrastruktur, Hardware & Ekosistem AI
+========================================================================
+15. Inference Scaling & Optimalisasi Latensi
+========================================================================
+
+1. PENGERTIAN & GAMBARAN UMUM
+------------------------------------------------------------------------
+Selama bertahun-tahun, sorotan utama industri AI tertuju pada biaya pelatihan awal model. Namun seiring pemakaian AI oleh ratusan juta orang setiap hari, fase inferensi—proses saat model melayani permintaan nyata pengguna—justru menyumbang porsi terbesar dari total biaya komputasi dan konsumsi energi jangka panjang.
+
+Optimalisasi inferensi bertujuan memangkas waktu tunggu respons pertama (time-to-first-token) sekaligus meningkatkan jumlah token yang dihasilkan per detik, tanpa mengorbankan mutu jawaban.
+
+2. CARA KERJA & KONSEP KUNCI
+------------------------------------------------------------------------
+- KV-Caching & PagedAttention: Menyimpan hasil perhitungan perhatian dari token sebelumnya di memori secara efisien agar tidak dihitung ulang setiap kata baru muncul.
+- Speculative Decoding: Menggunakan model kecil yang super cepat untuk menebak beberapa token ke depan, lalu diverifikasi sekaligus oleh model besar.
+- Continuous Batching: Menggabungkan banyak permintaan pengguna secara dinamis pada GPU yang sama agar utilisasi perangkat keras selalu maksimal.
+
+3. PENERAPAN & CONTOH NYATA
+------------------------------------------------------------------------
+1. Asisten suara percakapan real-time yang harus merespons di bawah 300 milidetik agar percakapan terasa wajar seperti manusia.
+2. Fitur pelengkapan kode (autocomplete) di editor pemrograman yang menampilkan saran instan saat developer mengetik.
+3. Platform AI konsumen yang menampung lonjakan trafik jutaan pengguna serentak dengan tetap menjaga biaya langganan terjangkau.
+
+4. MANFAAT & TANTANGAN UTAMA
+------------------------------------------------------------------------
+Manfaat & Peluang Utama:
+- Pengalaman pengguna jauh lebih responsif dan interaktif, terutama pada aplikasi suara dan agen otonom.
+- Menurunkan biaya komputasi per juta token secara dramatis sehingga model bisnis AI menjadi lebih berkelanjutan.
+- Memaksimalkan kapasitas perangkat keras GPU yang sudah dimiliki tanpa perlu langsung menambah server baru.
+
+Tantangan & Risiko Utama:
+- Rekayasa sistem inferensi tingkat rendah sangat kompleks dan menuntut penyesuaian ketat terhadap jenis GPU.
+- Terdapat tarik-ulur klasik antara latensi rendah untuk satu pengguna dan throughput tinggi untuk banyak pengguna bersamaan.
+- Jendela konteks yang sangat panjang membuat ukuran KV-cache membengkak dan cepat menghabiskan memori VRAM.
+
+5. INTISARI UTAMA
+------------------------------------------------------------------------
+Keberhasilan produk AI di dunia nyata sangat ditentukan oleh kualitas inferensi—seberapa cepat, stabil, dan hemat sistem dapat melayani pengguna pada skala masif.
+========================================================================

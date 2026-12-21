@@ -1,0 +1,41 @@
+========================================================================
+ARTIFICIAL INTELLIGENCE | TOPIK #80
+KATEGORI: Teknik Pelatihan, Data & Rekayasa AI
+========================================================================
+80. Anomaly Detection untuk Sistem Pemantauan Otomatis
+========================================================================
+
+1. PENGERTIAN & GAMBARAN UMUM
+------------------------------------------------------------------------
+Anomaly Detection (deteksi anomali) adalah teknik AI untuk mengidentifikasi pola, peristiwa, atau titik data yang menyimpang jauh dari perilaku normal yang diharapkan. Karena kejadian tidak wajar—seperti serangan peretas, kebocoran pipa, atau kerusakan turbin—jarang terjadi dan bentuknya beragam, sistem biasanya dilatih untuk mengenal 'normal' secara mendalam lalu membunyikan alarm saat sesuatu melenceng.
+
+Kemampuan mendeteksi penyimpangan dini pada jutaan aliran metrik secara otomatis menjadikan anomaly detection penjaga tak kenal lelah bagi infrastruktur modern.
+
+2. CARA KERJA & KONSEP KUNCI
+------------------------------------------------------------------------
+- Isolation Forest & One-Class Models: Mengisolasi titik data langka yang sifatnya berbeda dari mayoritas distribusi normal tanpa membutuhkan banyak contoh anomali berlabel.
+- Autoencoder Reconstruction Error: Melatih jaringan saraf merekonstruksi data normal; jika data masuk gagal direkonstruksi dengan baik, skor kesalahannya menandai anomali.
+- Contextual & Collective Anomalies: Menilai kewajaran suatu angka berdasarkan konteks waktu dan lokasi (misalnya lonjakan trafik jam 3 pagi jauh lebih mencurigakan daripada jam 3 siang).
+
+3. PENERAPAN & CONTOH NYATA
+------------------------------------------------------------------------
+1. Pemantauan kesehatan server cloud (AIOps) yang segera mendeteksi lonjakan latensi atau kebocoran memori sebelum situs mengalami gangguan massal.
+2. Pendeteksian kebocoran aliran air bersih dan pencurian arus listrik melalui analisis pola pemakaian meteran pintar.
+3. Pengawasan tanda vital pasien di ruang ICU untuk memberi peringatan dini penurunan kondisi klinis sebelum mencapai ambang darurat.
+
+4. MANFAAT & TANTANGAN UTAMA
+------------------------------------------------------------------------
+Manfaat & Peluang Utama:
+- Mendeteksi ancaman baru dan jenis kerusakan yang belum pernah terjadi sebelumnya (zero-day anomalies).
+- Memantau ribuan sensor dan log sistem 24/7 yang mustahil diawasi secara manual oleh operator manusia.
+- Memperkecil dampak insiden melalui deteksi dan respons yang jauh lebih dini.
+
+Tantangan & Risiko Utama:
+- Alert fatigue: ambang batas terlalu sensitif membanjiri tim operasional dengan peringatan palsu sehingga alarm penting malah terlewat.
+- Definisi 'perilaku normal' terus berubah seiring pertumbuhan bisnis atau perubahan musim sehingga model perlu dikalibrasi ulang.
+- Tidak semua anomali bersifat berbahaya (misalnya lonjakan penjualan karena produk viral)—sistem tetap butuh konteks interpretasi.
+
+5. INTISARI UTAMA
+------------------------------------------------------------------------
+Anomaly Detection bertindak sebagai sistem peringatan dini digital yang menemukan jarum penyimpangan di tengah tumpukan jerami data operasional.
+========================================================================

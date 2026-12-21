@@ -1,0 +1,41 @@
+========================================================================
+ARTIFICIAL INTELLIGENCE | TOPIK #8
+KATEGORI: Arsitektur, Model Mutakhir & AI Generatif
+========================================================================
+8. Fine-Tuning vs. Prompt Engineering
+========================================================================
+
+1. PENGERTIAN & GAMBARAN UMUM
+------------------------------------------------------------------------
+Dalam mengadaptasi model bahasa untuk kebutuhan spesifik, pengembang memiliki dua pendekatan utama: prompt engineering dan fine-tuning. Prompt engineering mengarahkan perilaku model melalui perancangan instruksi, peran, format keluaran, dan contoh tanpa mengubah parameter internal model. Sebaliknya, fine-tuning memodifikasi bobot jaringan saraf menggunakan dataset terkurasi.
+
+Memahami kapan harus memilih masing-masing teknik—atau menggabungkan keduanya dengan RAG—merupakan keputusan arsitektur krusial agar proyek AI tetap efisien, akurat, dan mudah dirawat.
+
+2. CARA KERJA & KONSEP KUNCI
+------------------------------------------------------------------------
+- Zero-Shot & Few-Shot Prompting: Memberikan instruksi langsung atau menyertakan beberapa contoh input-output ideal di dalam prompt.
+- Full Fine-Tuning: Memperbarui seluruh bobot parameter model menggunakan data domain dalam jumlah besar dan komputasi tinggi.
+- PEFT & LoRA (Low-Rank Adaptation): Melatih lapisan adaptor kecil tambahan saja sehingga fine-tuning jauh lebih murah, cepat, dan hemat memori.
+
+3. PENERAPAN & CONTOH NYATA
+------------------------------------------------------------------------
+1. Prompt engineering untuk eksperimen cepat membuat gaya copywriting iklan, format JSON terstruktur, atau klasifikasi sentimen.
+2. Fine-tuning dengan LoRA untuk melatih model agar menguasai gaya bahasa medis khusus, terminologi hukum lokal, atau dialek daerah.
+3. Kombinasi keduanya: model yang di-fine-tune untuk konsistensi nada merek tetap diarahkan lewat prompt sistem dan didukung data RAG.
+
+4. MANFAAT & TANTANGAN UTAMA
+------------------------------------------------------------------------
+Manfaat & Peluang Utama:
+- Prompt engineering memungkinkan iterasi instan tanpa infrastruktur pelatihan dan tanpa biaya penyimpanan model khusus.
+- Fine-tuning menghasilkan konsistensi gaya, kepatuhan format, dan efisiensi panjang prompt yang lebih baik di skala produksi.
+- Teknik LoRA membuka peluang kustomisasi model berbiaya terjangkau bagi tim kecil hingga menengah.
+
+Tantangan & Risiko Utama:
+- Fine-tuning dengan data berkualitas rendah dapat memicu catastrophic forgetting atau menurunkan kemampuan umum model.
+- Prompt yang terlalu panjang dan rumit sulit dirawat serta bisa berperilaku berbeda saat versi model diperbarui.
+- Kesalahan umum: mencoba memasukkan fakta yang sering berubah lewat fine-tuning alih-alih menggunakan RAG.
+
+5. INTISARI UTAMA
+------------------------------------------------------------------------
+Mulailah selalu dengan prompt engineering dan RAG untuk kecepatan serta akurasi fakta; gunakan fine-tuning saat membutuhkan konsistensi gaya, efisiensi tinggi, atau keahlian domain mendalam.
+========================================================================

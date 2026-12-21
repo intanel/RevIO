@@ -1,0 +1,41 @@
+========================================================================
+ARTIFICIAL INTELLIGENCE | TOPIK #79
+KATEGORI: Teknik Pelatihan, Data & Rekayasa AI
+========================================================================
+79. Time Series Forecasting Berbasis AI
+========================================================================
+
+1. PENGERTIAN & GAMBARAN UMUM
+------------------------------------------------------------------------
+Time Series Forecasting adalah ilmu memprediksi nilai masa depan dari data yang dicatat berurutan berdasarkan waktu—seperti penjualan harian, beban listrik per jam, trafik jaringan, curah hujan, hingga pergerakan persediaan gudang.
+
+Sementara metode statistik klasik seperti ARIMA dan Exponential Smoothing masih sangat berguna untuk deret tunggal sederhana, model AI modern—termasuk Temporal Fusion Transformers dan Time-Series Foundation Models—mampu meramalkan jutaan deret waktu sekaligus dengan memperhitungkan variabel eksternal seperti hari libur, promosi, dan cuaca.
+
+2. CARA KERJA & KONSEP KUNCI
+------------------------------------------------------------------------
+- Dekomposisi Tren & Musiman: Memisahkan arah tren jangka panjang, pola musiman harian/mingguan/tahunan, dan fluktuasi acak.
+- Variabel Eksogen & Covariates: Memasukkan sinyal eksternal seperti kalender libur nasional, kampanye diskon, suhu udara, dan indikator ekonomi.
+- Probabilistic Forecasting: Menghasilkan rentang ketidakpastian (misalnya persentil P10–P50–P90), bukan sekadar satu angka tunggal, guna mendukung manajemen risiko.
+
+3. PENERAPAN & CONTOH NYATA
+------------------------------------------------------------------------
+1. Operator ketenagalistrikan memprediksi puncak beban listrik per jam sekaligus output panel surya untuk menjaga kestabilan jaringan.
+2. Peritel modern memperkirakan permintaan ribuan jenis produk di ratusan cabang toko menjelang bulan Ramadan dan libur akhir tahun.
+3. Tim infrastruktur cloud memprediksi lonjakan trafik server untuk melakukan penskalaan otomatis (autoscaling) sebelum sistem melambat.
+
+4. MANFAAT & TANTANGAN UTAMA
+------------------------------------------------------------------------
+Manfaat & Peluang Utama:
+- Meningkatkan ketepatan perencanaan inventaris, tenaga kerja, anggaran kas, dan kapasitas infrastruktur.
+- Model fondasi time-series terbaru memungkinkan peramalan zero-shot yang baik bahkan untuk produk baru dengan riwayat data minim.
+- Prediksi probabilistik membantu pengambil keputusan menyiapkan cadangan pengaman secara terukur.
+
+Tantangan & Risiko Utama:
+- Kejadian kejutan tak terduga (black swan) seperti pandemi, gangguan pasokan mendadak, atau perubahan kebijakan mendadak sulit diprediksi dari pola masa lalu.
+- Evaluasi harus memakai pemisahan kronologis ketat (rolling/walk-forward validation), bukan acak, untuk menghindari kebocoran masa depan.
+- Pada data pendek dan sangat berderau, model statistik sederhana terkadang masih mengalahkan model deep learning kompleks.
+
+5. INTISARI UTAMA
+------------------------------------------------------------------------
+Time Series Forecasting berbasis AI mengubah data historis menjadi radar perencanaan masa depan yang tajam—memampukan organisasi bersiap sebelum perubahan terjadi.
+========================================================================

@@ -1,0 +1,41 @@
+========================================================================
+ARTIFICIAL INTELLIGENCE | TOPIK #75
+KATEGORI: Teknik Pelatihan, Data & Rekayasa AI
+========================================================================
+75. Hyperparameter Tuning dan Arsitektur Pencarian (AutoML)
+========================================================================
+
+1. PENGERTIAN & GAMBARAN UMUM
+------------------------------------------------------------------------
+Saat melatih model machine learning, ada dua jenis angka: parameter yang dipelajari otomatis dari data (seperti bobot jaringan) dan hyperparameter yang harus ditentukan terlebih dahulu oleh pengembang (seperti learning rate, kedalaman pohon keputusan, ukuran batch, dan kekuatan regularisasi).
+
+Pemilihan hyperparameter dan arsitektur model yang tepat sering menjadi penentu antara model biasa-biasa saja dan model juara. Automated Machine Learning (AutoML) mengotomatiskan pencarian konfigurasi, prapemrosesan, hingga pemilihan arsitektur terbaik secara sistematis.
+
+2. CARA KERJA & KONSEP KUNCI
+------------------------------------------------------------------------
+- Grid Search & Random Search: Mencoba kombinasi konfigurasi secara terstruktur atau acak untuk memetakan ruang hyperparameter.
+- Bayesian Optimization & Hyperband: Menggunakan model probabilistik untuk menebak kombinasi paling menjanjikan berdasarkan hasil percobaan sebelumnya sambil menghentikan percobaan buruk lebih awal.
+- Neural Architecture Search (NAS): Menggunakan algoritma pencarian untuk menemukan desain lapisan jaringan saraf paling akurat dan hemat daya secara otomatis.
+
+3. PENERAPAN & CONTOH NYATA
+------------------------------------------------------------------------
+1. Penggunaan kerangka kerja seperti Optuna dan Ray Tune oleh tim data untuk menemukan konfigurasi XGBoost dan neural network terbaik.
+2. Penemuan keluarga arsitektur visi ringan (seperti EfficientNet dan MobileNetV3) melalui NAS untuk ponsel pintar.
+3. Platform AutoML di layanan cloud yang memungkinkan analis bisnis membangun model prediksi akurat tanpa menulis kode eksperimen manual panjang.
+
+4. MANFAAT & TANTANGAN UTAMA
+------------------------------------------------------------------------
+Manfaat & Peluang Utama:
+- Menghemat ratusan jam eksperimen coba-coba manual dan mengurangi ketergantungan pada intuisi individu.
+- Sering menemukan kombinasi konfigurasi dan arsitektur efisien yang luput dari perkiraan manusia.
+- Mempercepat pembuatan baseline kuat pada awal proyek AI.
+
+Tantangan & Risiko Utama:
+- Pencarian luas pada model besar (terutama NAS) membutuhkan biaya komputasi tinggi.
+- Tuning terlalu agresif terhadap satu set validasi kecil berisiko menyebabkan overfitting pada data validasi itu sendiri.
+- AutoML tetap tidak menggantikan pemahaman masalah bisnis, perancangan metrik tepat, dan validasi data bersih.
+
+5. INTISARI UTAMA
+------------------------------------------------------------------------
+Hyperparameter tuning dan AutoML mengubah seni coba-coba menjadi rekayasa sistematis—memastikan setiap model mencapai performa terbaiknya secara terukur.
+========================================================================

@@ -1,0 +1,41 @@
+========================================================================
+ARTIFICIAL INTELLIGENCE | TOPIK #6
+KATEGORI: Arsitektur, Model Mutakhir & AI Generatif
+========================================================================
+6. Small Language Models (SLM) & Efisiensi Komputasi
+========================================================================
+
+1. PENGERTIAN & GAMBARAN UMUM
+------------------------------------------------------------------------
+Small Language Models (SLM) adalah model bahasa berukuran ringkas—umumnya berkisar antara ratusan juta hingga belasan miliar parameter—yang dirancang untuk efisiensi tinggi tanpa mengorbankan performa pada tugas terfokus. Kemajuan teknik kurasi data latih dan distilasi pengetahuan membuat SLM modern mampu menyamai performa model raksasa generasi sebelumnya.
+
+Di tengah meningkatnya perhatian terhadap biaya cloud dan privasi data, SLM menjadi pilihan strategis bagi perusahaan dan pengembang aplikasi yang membutuhkan AI cepat, murah, dan dapat beroperasi langsung di laptop, ponsel, atau server lokal.
+
+2. CARA KERJA & KONSEP KUNCI
+------------------------------------------------------------------------
+- Knowledge Distillation: Mentransfer kemampuan penalaran dan pola bahasa dari model besar ('guru') ke model ringkas ('murid').
+- Kurasi Data Berkualitas Tinggi: Mengutamakan dataset padat informasi, bersih, dan terstruktur ketimbang sekadar volume teks masif.
+- Spesialisasi Domain: Melatih model secara khusus pada tugas tertentu seperti ekstraksi data, klasifikasi, atau ringkasan dokumen.
+
+3. PENERAPAN & CONTOH NYATA
+------------------------------------------------------------------------
+1. Fitur ringkasan email, balasan cepat, dan koreksi tata bahasa yang berjalan sepenuhnya offline di ponsel pintar dan laptop modern.
+2. Router tugas di aplikasi enterprise yang memakai SLM cepat untuk permintaan ringan dan meneruskan kasus rumit ke model besar.
+3. Asisten medis atau industri di rumah sakit dan pabrik dengan keterbatasan koneksi internet atau aturan kerahasiaan data ketat.
+
+4. MANFAAT & TANTANGAN UTAMA
+------------------------------------------------------------------------
+Manfaat & Peluang Utama:
+- Biaya operasional sangat rendah dan hemat konsumsi energi dibandingkan model frontier besar.
+- Latensi respons sangat cepat sehingga cocok untuk interaksi real-time dan sistem tertanam.
+- Dapat dijalankan secara lokal (on-premise atau on-device) untuk menjaga privasi data penuh.
+
+Tantangan & Risiko Utama:
+- Kapasitas hafalan fakta dunia yang lebih sempit dibandingkan model berparameter raksasa.
+- Performa pada penalaran lintas domain yang sangat kompleks masih di bawah model besar.
+- Sering membutuhkan kombinasi dengan RAG atau fine-tuning agar optimal pada domain spesifik.
+
+5. INTISARI UTAMA
+------------------------------------------------------------------------
+Ukuran terbesar tidak selalu berarti pilihan terbaik; SLM menghadirkan kecerdasan praktis yang cepat, hemat, dan mudah dikendalikan di berbagai lingkungan.
+========================================================================

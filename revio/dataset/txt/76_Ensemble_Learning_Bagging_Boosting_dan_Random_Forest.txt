@@ -1,0 +1,41 @@
+========================================================================
+ARTIFICIAL INTELLIGENCE | TOPIK #76
+KATEGORI: Teknik Pelatihan, Data & Rekayasa AI
+========================================================================
+76. Ensemble Learning (Bagging, Boosting, dan Random Forest)
+========================================================================
+
+1. PENGERTIAN & GAMBARAN UMUM
+------------------------------------------------------------------------
+Ensemble Learning bertumpu pada prinsip kebijaksanaan kolektif ('wisdom of the crowd'): menggabungkan prediksi dari beberapa model yang beragam dan relatif sederhana sering kali menghasilkan akurasi jauh lebih tinggi serta lebih stabil dibandingkan mengandalkan satu model tunggal yang rumit.
+
+Pada data terstruktur berbentuk tabel (keuangan, ritel, medis, telekomunikasi), metode ensemble berbasis pohon keputusan seperti Random Forest, XGBoost, LightGBM, dan CatBoost hingga kini masih mendominasi kompetisi data science dan sistem produksi industri—sering mengungguli deep learning.
+
+2. CARA KERJA & KONSEP KUNCI
+------------------------------------------------------------------------
+- Bagging (Bootstrap Aggregating): Melatih banyak model secara paralel pada sampel data acak berbeda lalu mengambil rata-rata atau suara terbanyak (contoh: Random Forest) untuk menekan varians.
+- Boosting (Sequential Learning): Melatih model secara berurutan di mana setiap model baru difokuskan memperbaiki kesalahan prediksi model sebelumnya (contoh: XGBoost, LightGBM).
+- Stacking (Meta-Learning): Menggabungkan keluaran beberapa jenis algoritma berbeda menggunakan satu model meta di lapisan akhir.
+
+3. PENERAPAN & CONTOH NYATA
+------------------------------------------------------------------------
+1. Sistem skoring kredit, prediksi klaim asuransi, dan deteksi churn pelanggan telekomunikasi menggunakan XGBoost atau LightGBM.
+2. Model prediksi permintaan ritel dan penetapan harga dinamis yang menggabungkan beberapa model peramalan lewat stacking.
+3. Kombinasi beberapa model bahasa (mixture-of-agents / majority voting) untuk meningkatkan ketepatan pada soal penalaran sulit.
+
+4. MANFAAT & TANTANGAN UTAMA
+------------------------------------------------------------------------
+Manfaat & Peluang Utama:
+- Akurasi sangat tinggi dan tangguh terhadap derau pada data tabel dunia nyata.
+- Relatif cepat dilatih di CPU standar tanpa selalu memerlukan GPU mahal.
+- Menyediakan skor tingkat kepentingan fitur (feature importance) yang membantu interpretasi bisnis.
+
+Tantangan & Risiko Utama:
+- Kumpulan ratusan pohon keputusan lebih sulit dijelaskan satu per satu dibandingkan satu pohon tunggal.
+- Metode boosting berisiko mengalami overfitting bila kedalaman pohon terlalu besar atau data penuh label keliru.
+- Ukuran model dan waktu inferensi meningkat seiring bertambahnya jumlah anggota ensemble.
+
+5. INTISARI UTAMA
+------------------------------------------------------------------------
+Ensemble Learning membuktikan bahwa kolaborasi beberapa model sederhana sering jauh lebih kuat, stabil, dan akurat—terutama sebagai raja tak tergoyahkan di data tabel.
+========================================================================

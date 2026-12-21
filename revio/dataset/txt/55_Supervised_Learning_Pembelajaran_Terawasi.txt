@@ -1,0 +1,41 @@
+========================================================================
+ARTIFICIAL INTELLIGENCE | TOPIK #55
+KATEGORI: Dasar & Sejarah Artificial Intelligence
+========================================================================
+55. Supervised Learning (Pembelajaran Terawasi)
+========================================================================
+
+1. PENGERTIAN & GAMBARAN UMUM
+------------------------------------------------------------------------
+Supervised Learning adalah metode pembelajaran mesin paling matang dan paling banyak diterapkan di industri. Pada pendekatan ini, model dilatih menggunakan dataset berlabel—artinya setiap contoh data masukan sudah disertai 'kunci jawaban' yang benar sehingga algoritma dapat mempelajari pemetaan antara input dan output.
+
+Secara garis besar, tugas supervised learning terbagi menjadi dua kategori utama: klasifikasi (memprediksi label kategori diskret) dan regresi (memprediksi nilai angka kontinu).
+
+2. CARA KERJA & KONSEP KUNCI
+------------------------------------------------------------------------
+- Klasifikasi (Classification): Mengelompokkan data ke kelas tertentu, misalnya membedakan email 'spam' vs 'bukan spam' atau jenis penyakit kulit.
+- Regresi (Regression): Memprediksi besaran numerik seperti estimasi harga properti, total penjualan bulan depan, atau konsumsi listrik.
+- Loss Function & Evaluasi: Mengukur selisih antara prediksi model dan label asli pada data uji menggunakan metrik seperti akurasi, F1-score, atau RMSE.
+
+3. PENERAPAN & CONTOH NYATA
+------------------------------------------------------------------------
+1. Sistem penilaian kredit bank yang memprediksi probabilitas gagal bayar berdasarkan riwayat pinjaman berlabel.
+2. Prediksi harga tiket pesawat dan estimasi nilai properti berdasarkan lokasi, luas bangunan, dan tren historis.
+3. Analisis sentimen ulasan produk e-commerce untuk mengelompokkan tanggapan positif, netral, dan negatif.
+
+4. MANFAAT & TANTANGAN UTAMA
+------------------------------------------------------------------------
+Manfaat & Peluang Utama:
+- Performa sangat terukur dan mudah dievaluasi secara objektif karena adanya label kebenaran dasar (ground truth).
+- Tersedia beragam algoritma matang mulai dari regresi logistik, Random Forest, hingga jaringan saraf dalam.
+- Memberikan dampak bisnis cepat dan jelas pada tugas prediksi operasional.
+
+Tantangan & Risiko Utama:
+- Proses pelabelan data oleh tenaga ahli (seperti dokter atau pengacara) sering kali mahal, lambat, dan rawan inkonsistensi.
+- Kualitas model sangat dibatasi oleh ketepatan label; kesalahan pelabelan (label noise) langsung menurunkan akurasi.
+- Model kesulitan mengenali kategori baru yang belum pernah muncul dalam dataset latih.
+
+5. INTISARI UTAMA
+------------------------------------------------------------------------
+Supervised Learning adalah tulang punggung prediksi berbasis data di dunia bisnis—sangat akurat selama tersedia data berlabel yang bersih dan representatif.
+========================================================================

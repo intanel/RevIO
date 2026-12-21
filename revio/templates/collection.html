@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}Koleksi Dokumen — RevIO{% endblock %}
+
+{% block content %}
+<section id="koleksi-dokumen" class="container section-block">
+    <div class="collection-sheet">
+        <div class="collection-sheet-head">
+            <div class="collection-head-identity">
+                <div class="collection-3d-wrap">
+                    <img src="{{ url_for('static', filename='assets/3d/koleksi.png', v=1) }}"
+                        alt="Ikon Koleksi Dokumen RevIO" width="52" height="52" class="collection-png-icon">
+                </div>
+                <div>
+                    <h1 class="collection-sheet-title">Koleksi Dokumen</h1>
+                    <p class="collection-sheet-subtitle">
+                        Jelajahi dan temukan dokumen yang tersedia dalam sistem RevIO.
+                    </p>
+                </div>
+            </div>
+
+            <div class="search-panel-stats" aria-label="Statistik koleksi dokumen">
+                <span class="stat-pill is-total">Total Dokumen <strong>{{ overview.counts.all }}</strong></span>
+                <span class="stat-pill">PDF <strong>{{ overview.counts.pdf }}</strong></span>
+                <span class="stat-pill">DOCX <strong>{{ overview.counts.docx }}</strong></span>
+                <span class="stat-pill">TXT <strong>{{ overview.counts.txt }}</strong></span>
+            </div>
+        </div>
+
+        {% if overview.errors %}
+        <div class="alert-box alert-warning collection-alert" role="status">
+            <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
+            <div>
+                <strong class="num-font">{{ overview.errors|length }}</strong> <strong>dokumen gagal dibaca:</strong>
+                {% for err in overview.errors[:5] %}
+                <div>{{ err.name }} ({{ err.format }}) — {{ err.error }}</div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        {% if overview.documents %}
+        <div class="collection-toolbar">
+            <div class="toolbar-left">
+                <div class="control-input-wrap">
+                    <i class="bi bi-search" aria-hidden="true"></i>
+                    <input id="collectionSearchInput"
+                        class="control-input"
+                        type="search"
+                        placeholder="Cari nama dokumen..."
+                        aria-label="Cari nama dokumen di koleksi"
+                        autocomplete="off">
+                </div>
+                <div class="filter-group" role="group" aria-label="Filter format koleksi dokumen">
+                    <button type="button" class="filter-btn is-active" data-col-format="all">Semua</button>
+                    <button type="button" class="filter-btn" data-col-format="pdf">PDF</button>
+                    <button type="button" class="filter-btn" data-col-format="docx">DOCX</button>
+                    <button type="button" class="filter-btn" data-col-format="txt">TXT</button>
+                </div>
+            </div>
+            <div class="toolbar-right">
+                <label class="visually-hidden" for="collectionSortSelect">Urutkan koleksi dokumen</label>
+                <select id="collectionSortSelect" class="control-select" aria-label="Urutkan dokumen">
+                    <option value="name-asc">Urutkan: Nama A–Z</option>
+                    <option value="name-desc">Urutkan: Nama Z–A</option>
+                </select>
+                <span id="collectionDisplayInfo" class="toolbar-info">
+                    Menampilkan 1–{{ [15, overview.documents|length]|min }} dari {{ overview.documents|length }} dokumen
+                </span>
+            </div>
+        </div>
+
+        <div class="collection-list" id="collectionList" role="list" aria-label="Daftar koleksi dokumen">
+            {% for doc in overview.documents[:15] %}
+            <article class="collection-row-card" role="listitem">
+                <span class="collection-row-no num-font">{{ "%02d"|format(doc.no) }}</span>
+                <div class="collection-row-doc">
+                    <span class="collection-row-name">{{ doc.name }}</span>
+                    <span class="collection-row-path">{{ doc.relative_path }}</span>
+                </div>
+                <span class="collection-row-size num-font">{{ doc.size_label }}</span>
+                <span class="collection-row-format">
+                    <span class="format-badge format-{{ doc.format|lower }}">{{ doc.format }}</span>
+                </span>
+                <div class="collection-row-action">
+                    <a class="btn btn-navy btn-sm"
+                        href="{{ url_for('web.document_detail', path=doc.relative_path, from='collection') }}">
+                        Buka Dokumen
+                    </a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+
+        <div class="pagination-bar collection-pagination" id="collectionPaginationBar">
+            <span class="toolbar-info" id="collectionPageSummary">Halaman 1</span>
+            <div class="pagination-controls" id="collectionPaginationControls"></div>
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <div class="empty-icon">
+                <i class="bi bi-folder2-open" aria-hidden="true"></i>
+            </div>
+            <h3>Belum Ada Dokumen di Direktori Dataset</h3>
+            <p>Letakkan file PDF, DOCX, atau TXT ke dalam folder <code>dataset/pdf</code>, <code>dataset/docx</code>, atau <code>dataset/txt</code>.</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<textarea id="collectionData" hidden>{{ overview.documents | tojson }}</textarea>
+{% endblock %}
+
+{% block page_scripts %}
+<script src="{{ url_for('static', filename='js/search.js', v=61) }}" defer></script>
+{% endblock %}

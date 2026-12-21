@@ -1,0 +1,41 @@
+========================================================================
+ARTIFICIAL INTELLIGENCE | TOPIK #96
+KATEGORI: Riset Frontier & Spesialisasi AI Masa Depan
+========================================================================
+96. Causal AI (Kecerdasan Buatan Berbasis Sebab-Akibat)
+========================================================================
+
+1. PENGERTIAN & GAMBARAN UMUM
+------------------------------------------------------------------------
+Sebagian besar algoritma machine learning tradisional bekerja berdasarkan korelasi statistik ('ketika A naik, B biasanya ikut naik'). Namun korelasi tidak pernah sama dengan sebab-akibat: penjualan es krim dan angka orang tenggelam sama-sama naik di musim panas, bukan karena es krim menyebabkan tenggelam, melainkan karena cuaca panas.
+
+Causal AI membawa kerangka matematika kausalitas (dipelopori tokoh seperti Judea Pearl) ke dalam kecerdasan buatan agar sistem mampu menjawab pertanyaan 'mengapa?' serta pertanyaan intervensi 'apa yang terjadi jika kita melakukan tindakan X?'.
+
+2. CARA KERJA & KONSEP KUNCI
+------------------------------------------------------------------------
+- Causal Graphs (DAG): Memetakan arah hubungan sebab-akibat antarvariabel dan mengidentifikasi faktor perancu (confounders) yang menipu korelasi biasa.
+- Intervention Modeling (Do-Calculus): Memperkirakan dampak nyata suatu kebijakan atau perubahan harga sebelum benar-benar diterapkan.
+- Counterfactual Reasoning: Menjawab pertanyaan pengandaian ('apakah pasien ini tetap sembuh seandainya diberi terapi berbeda?') untuk evaluasi keputusan kritis.
+
+3. PENERAPAN & CONTOH NYATA
+------------------------------------------------------------------------
+1. Evaluasi efektivitas kampanye diskon: membedakan pelanggan yang membeli karena promo dari pelanggan yang sebenarnya tetap akan membeli tanpa diskon (uplift modeling).
+2. Riset medis dan epidemiologi untuk memisahkan efek sejati suatu obat dari faktor gaya hidup pasien pada data observasional.
+3. Perumusan kebijakan publik dan ekonomi guna memperkirakan dampak intervensi subsidi atau aturan baru secara lebih akurat.
+
+4. MANFAAT & TANTANGAN UTAMA
+------------------------------------------------------------------------
+Manfaat & Peluang Utama:
+- Menghasilkan rekomendasi keputusan strategis yang jauh lebih andal dibandingkan model prediksi korelasi semata.
+- Lebih tangguh menghadapi perubahan kondisi dunia nyata (distribution shift) karena memahami mekanisme kausal yang stabil.
+- Memperkuat transparansi dan akuntabilitas penjelasan sistem AI di bidang medis, hukum, dan kebijakan.
+
+Tantangan & Risiko Utama:
+- Menemukan struktur kausal murni dari data observasional tanpa eksperimen terkendali (A/B test) sangat sulit dan sering memerlukan asumsi pakar domain.
+- Keberadaan variabel pengganggu tersembunyi yang tidak tercatat di data dapat membelokkan kesimpulan kausal.
+- Ekosistem alat dan tenaga ahli Causal AI masih jauh lebih kecil dibandingkan deep learning konvensional.
+
+5. INTISARI UTAMA
+------------------------------------------------------------------------
+Causal AI menaikkan kecerdasan mesin dari sekadar menebak pola yang berjalan beriringan menjadi memahami sebab-akibat nyata untuk mendukung keputusan yang tepat.
+========================================================================

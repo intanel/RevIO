@@ -1,0 +1,41 @@
+========================================================================
+ARTIFICIAL INTELLIGENCE | TOPIK #91
+KATEGORI: Riset Frontier & Spesialisasi AI Masa Depan
+========================================================================
+91. Quantum Machine Learning dan Komputasi Kuantum untuk AI
+========================================================================
+
+1. PENGERTIAN & GAMBARAN UMUM
+------------------------------------------------------------------------
+Quantum Machine Learning (QML) merupakan persimpangan antara dua bidang teknologi paling mutakhir: komputasi kuantum dan kecerdasan buatan. Komputer kuantum memanfaatkan sifat mekanika kuantum seperti superposisi dan keterikatan (entanglement) pada qubit untuk mengeksplorasi ruang solusi matematika raksasa tertentu jauh lebih efisien dibandingkan komputer klasik.
+
+Meskipun komputer kuantum saat ini masih berada pada era NISQ (Noisy Intermediate-Scale Quantum) yang rentan derau, riset jangka panjang menjajaki bagaimana pemrosesan kuantum dapat mempercepat optimasi kombinatorial, simulasi molekuler, dan beberapa jenis aljabar linear dalam AI.
+
+2. CARA KERJA & KONSEP KUNCI
+------------------------------------------------------------------------
+- Qubit, Superposisi & Entanglement: Memungkinkan representasi keadaan komputasi berdimensi eksponensial secara bersamaan dalam sirkuit kuantum.
+- Hybrid Quantum-Classical Algorithms: Menggabungkan prosesor kuantum untuk sub-tugas optimasi atau kernel tertentu dengan GPU/CPU klasik untuk keseluruhan alur pelatihan.
+- AI untuk Pengendalian Komputer Kuantum: Sebaliknya, deep learning modern kini aktif dipakai untuk koreksi kesalahan kuantum (quantum error correction) dan kalibrasi qubit.
+
+3. PENERAPAN & CONTOH NYATA
+------------------------------------------------------------------------
+1. Simulasi struktur elektronik molekul kompleks untuk merancang katalis baterai baru dan penangkapan karbon yang sulit dihitung superkomputer klasik.
+2. Eksperimen optimasi portofolio keuangan dan penjadwalan rute logistik berskala sangat kompleks.
+3. Penggunaan jaringan saraf (seperti AlphaQubit) untuk mendekode kesalahan qubit secara lebih akurat demi membangun komputer kuantum tahan galat.
+
+4. MANFAAT & TANTANGAN UTAMA
+------------------------------------------------------------------------
+Manfaat & Peluang Utama:
+- Berpotensi memecahkan kelas masalah sains, kimia kuantum, dan optimasi yang secara praktis mustahil diselesaikan komputasi klasik.
+- Sinergi dua arah: AI membantu mempercepat kematangan perangkat keras kuantum hari ini.
+- Membuka pendekatan representasi fitur berdimensi sangat tinggi (quantum kernels) pada riset pembelajaran mesin.
+
+Tantangan & Risiko Utama:
+- Perangkat keras kuantum saat ini masih memiliki jumlah qubit logis terbatas, membutuhkan suhu mendekati nol mutlak, dan rentan derau.
+- Hambatan pemuatan data klasik skala besar ke dalam keadaan kuantum (data loading bottleneck) sering menghilangkan keunggulan kecepatan teoretis.
+- Keunggulan kuantum praktis (quantum advantage) pada tugas machine learning komersial umum belum terbukti secara luas.
+
+5. INTISARI UTAMA
+------------------------------------------------------------------------
+Quantum Machine Learning masih berada di garis depan riset jangka panjang, namun kolaborasi AI dan komputasi kuantum menyimpan potensi besar bagi terobosan fisika, kimia, dan optimasi.
+========================================================================

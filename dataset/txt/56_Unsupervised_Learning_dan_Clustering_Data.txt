@@ -1,0 +1,41 @@
+========================================================================
+ARTIFICIAL INTELLIGENCE | TOPIK #56
+KATEGORI: Dasar & Sejarah Artificial Intelligence
+========================================================================
+56. Unsupervised Learning dan Clustering Data
+========================================================================
+
+1. PENGERTIAN & GAMBARAN UMUM
+------------------------------------------------------------------------
+Berbeda dari pembelajaran terawasi, Unsupervised Learning melatih algoritma menggunakan data mentah tanpa label jawaban sama sekali. Tujuan utamanya adalah menemukan struktur tersembunyi, pola pengelompokan alami, korelasi laten, atau representasi data yang lebih ringkas secara mandiri.
+
+Pendekatan ini sangat berharga pada tahap eksplorasi data raksasa ketika manusia belum tahu kategori apa saja yang ada di dalam tumpukan data tersebut.
+
+2. CARA KERJA & KONSEP KUNCI
+------------------------------------------------------------------------
+- Clustering (Pengelompokan): Algoritma seperti K-Means, DBSCAN, dan Hierarchical Clustering mengelompokkan titik data serupa ke dalam segmen berbeda.
+- Dimensionality Reduction: Teknik seperti PCA, t-SNE, dan UMAP menyederhanakan data berdimensi tinggi agar lebih mudah divisualisasikan dan diproses.
+- Association Rule Mining: Menemukan pola kemunculan bersama dalam transaksi, seperti produk yang sering dibeli berbarengan di supermarket.
+
+3. PENERAPAN & CONTOH NYATA
+------------------------------------------------------------------------
+1. Segmentasi pelanggan ritel berdasarkan kebiasaan belanja untuk merancang kampanye promosi yang lebih relevan.
+2. Pengelompokan otomatis ribuan artikel berita atau dokumen riset berdasarkan kemiripan topik tanpa tag manual.
+3. Penemuan sub-tipe genetik penyakit baru dalam riset bioinformatika dari jutaan data ekspresi gen.
+
+4. MANFAAT & TANTANGAN UTAMA
+------------------------------------------------------------------------
+Manfaat & Peluang Utama:
+- Menghilangkan biaya dan waktu pelabelan data manual yang mahal.
+- Mampu mengungkap wawasan tak terduga dan segmen baru yang sebelumnya tidak disadari analis manusia.
+- Bermanfaat sebagai tahap prapemrosesan untuk meningkatkan kinerja model supervised learning.
+
+Tantangan & Risiko Utama:
+- Sulit mengevaluasi hasil secara absolut karena tidak ada kunci jawaban pasti sebagai pembanding.
+- Interpretasi makna setiap klaster tetap membutuhkan penilaian pakar domain agar dapat ditindaklanjuti.
+- Sensitif terhadap skala fitur, pemilihan jumlah klaster, dan keberadaan data pencilan (outliers).
+
+5. INTISARI UTAMA
+------------------------------------------------------------------------
+Unsupervised Learning bertindak sebagai kompas eksplorasi di lautan data tak berlabel, menyingkap pola tersembunyi yang menjadi dasar strategi cerdas.
+========================================================================

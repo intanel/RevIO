@@ -1,0 +1,41 @@
+========================================================================
+ARTIFICIAL INTELLIGENCE | TOPIK #16
+KATEGORI: Infrastruktur, Hardware & Ekosistem AI
+========================================================================
+16. Federated Learning untuk Privasi Data Terdistribusi
+========================================================================
+
+1. PENGERTIAN & GAMBARAN UMUM
+------------------------------------------------------------------------
+Federated Learning adalah metode pembelajaran mesin terdistribusi yang melatih satu model bersama lintas ribuan perangkat atau institusi tanpa pernah mengumpulkan data mentah ke server pusat. Alih-alih membawa data ke model, pendekatan ini membawa model ke tempat data berada.
+
+Setiap perangkat melatih salinan model menggunakan data lokalnya, lalu hanya mengirimkan pembaruan bobot matematis yang telah dienkripsi ke koordinator pusat untuk digabungkan. Metode ini menjadi jawaban penting atas konflik antara kebutuhan data besar dan tuntutan privasi ketat.
+
+2. CARA KERJA & KONSEP KUNCI
+------------------------------------------------------------------------
+- Pelatihan Lokal (Local Training): Setiap klien (ponsel atau server rumah sakit) memperbarui model menggunakan data pribadinya secara lokal.
+- Agregasi Aman (Secure Aggregation): Server pusat menggabungkan pembaruan parameter dari banyak peserta tanpa dapat melihat kontribusi individu secara terpisah.
+- Differential Privacy: Menambahkan sedikit derau matematis terukur agar informasi sensitif individu mustahil direkonstruksi ulang dari pembaruan model.
+
+3. PENERAPAN & CONTOH NYATA
+------------------------------------------------------------------------
+1. Prediksi kata berikutnya dan koreksi otomatis pada papan ketik ponsel pintar yang belajar dari gaya ketik jutaan pengguna tanpa membaca pesan pribadi mereka.
+2. Konsorsium beberapa rumah sakit lintas negara yang bersama-sama melatih AI deteksi kanker tanpa saling menukar berkas rekam medis pasien.
+3. Kolaborasi lembaga keuangan untuk memperkuat model deteksi pencucian uang sambil tetap mematuhi regulasi kerahasiaan bank.
+
+4. MANFAAT & TANTANGAN UTAMA
+------------------------------------------------------------------------
+Manfaat & Peluang Utama:
+- Meminimalkan risiko kebocoran data masif karena tidak ada satu gudang data mentah terpusat.
+- Memudahkan pemenuhan regulasi perlindungan data seperti GDPR atau UU Pelindungan Data Pribadi (UU PDP).
+- Memanfaatkan data lokal yang kaya dan beragam tanpa biaya pengiriman data besar ke cloud.
+
+Tantangan & Risiko Utama:
+- Heterogenitas data (non-IID): distribusi data antarperangkat sangat berbeda sehingga pelatihan lebih sulit mencapai konvergensi optimal.
+- Beban komunikasi jaringan dan keterbatasan daya baterai pada perangkat klien seperti ponsel.
+- Rentan terhadap serangan data poisoning jika peserta jahat mengirim pembaruan bobot yang dimanipulasi.
+
+5. INTISARI UTAMA
+------------------------------------------------------------------------
+Federated Learning membuktikan bahwa kolaborasi pelatihan AI berskala luas dapat berjalan beriringan dengan perlindungan privasi data yang kuat.
+========================================================================

@@ -1,0 +1,41 @@
+========================================================================
+ARTIFICIAL INTELLIGENCE | TOPIK #67
+KATEGORI: Pemrosesan Bahasa Alami (NLP) & Visi Komputer
+========================================================================
+67. Optical Character Recognition (OCR) dan Pemahaman Dokumen
+========================================================================
+
+1. PENGERTIAN & GAMBARAN UMUM
+------------------------------------------------------------------------
+Optical Character Recognition (OCR) adalah teknologi yang mengubah teks pada gambar hasil pindaian, foto struk, dokumen PDF non-teks, maupun tulisan tangan menjadi teks digital yang dapat dicari dan diolah mesin. Di era AI modern, OCR telah berevolusi jauh melampaui sekadar membaca huruf menjadi Document AI (Intelligent Document Processing).
+
+Document AI memadukan visi komputer dan model bahasa multimodal untuk memahami tata letak halaman, struktur tabel rumit, tanda tangan, stempel, serta relasi antarbidang formulir secara menyeluruh.
+
+2. CARA KERJA & KONSEP KUNCI
+------------------------------------------------------------------------
+- Deteksi & Pengenalan Teks: Menemukan lokasi baris teks pada gambar miring atau buram lalu mengonversinya menjadi karakter digital.
+- Layout Analysis & Table Extraction: Mengenali kolom majalah, judul, catatan kaki, dan struktur baris-kolom tabel agar informasi tidak berantakan.
+- Key-Value Extraction Berbasis VLM: Vision-Language Models membaca gambar dokumen langsung dan mengekspor data terstruktur (JSON/Excel) seperti nomor faktur, tanggal, dan total pajak.
+
+3. PENERAPAN & CONTOH NYATA
+------------------------------------------------------------------------
+1. Pemindaian otomatis KTP, paspor, dan formulir pembukaan rekening (e-KYC) di aplikasi perbankan serta fintech.
+2. Pemrosesan ribuan faktur pemasok, kuitansi klaim asuransi, dan surat jalan logistik langsung masuk ke sistem akuntansi ERP.
+3. Digitalisasi arsip sejarah, manuskrip tua, dan dokumen pertanahan yang sebelumnya tersimpan dalam lemari kertas.
+
+4. MANFAAT & TANTANGAN UTAMA
+------------------------------------------------------------------------
+Manfaat & Peluang Utama:
+- Memangkas waktu entri data manual secara drastis sekaligus mengurangi kesalahan ketik manusia.
+- Mengubah arsip kertas mati menjadi basis data digital yang mudah dicari, diaudit, dan diintegrasikan ke RAG.
+- Mempercepat layanan pelanggan seperti persetujuan klaim asuransi dan verifikasi berkas administrasi.
+
+Tantangan & Risiko Utama:
+- Tulisan tangan kursif yang tidak rapi, dokumen terlipat, pantulan cahaya foto ponsel, atau stempel yang menimpa angka.
+- Dokumen multi-halaman dengan format tabel sangat beragam dan tidak standar antarperusahaan.
+- Keamanan data pribadi sensitif (identitas, medis, finansial) selama pemrosesan dokumen di cloud.
+
+5. INTISARI UTAMA
+------------------------------------------------------------------------
+OCR modern dan Document AI adalah jembatan digitalisasi—mengubah jutaan lembar dokumen fisik dan PDF statis menjadi data terstruktur siap pakai.
+========================================================================

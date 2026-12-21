@@ -1,0 +1,41 @@
+========================================================================
+ARTIFICIAL INTELLIGENCE | TOPIK #63
+KATEGORI: Pemrosesan Bahasa Alami (NLP) & Visi Komputer
+========================================================================
+63. Tokenisasi dan Word Embeddings dalam Model Bahasa
+========================================================================
+
+1. PENGERTIAN & GAMBARAN UMUM
+------------------------------------------------------------------------
+Komputer tidak memahami huruf atau kata secara harfiah—komputer hanya memproses angka. Oleh karena itu, langkah pertama sebelum teks masuk ke model bahasa adalah tokenisasi (memecah teks menjadi potongan standar bernama token) diikuti oleh pemetaan ke embeddings (vektor angka berdimensi tinggi yang menangkap makna kata).
+
+Cara sebuah model melakukan tokenisasi berdampak langsung pada biaya penggunaan API, panjang konteks yang muat, kemampuan berhitung, hingga kefasihan model pada bahasa non-Inggris seperti Bahasa Indonesia.
+
+2. CARA KERJA & KONSEP KUNCI
+------------------------------------------------------------------------
+- Subword Tokenization (BPE, WordPiece, SentencePiece): Memecah kata umum sebagai satu token utuh dan kata jarang menjadi potongan suku kata agar kosakata tetap efisien tanpa kata 'tak dikenal'.
+- Dense Vector Embeddings: Mengubah setiap ID token menjadi deretan ratusan hingga ribuan bilangan real di ruang semantik tempat kata bermakna mirip saling berdekatan.
+- Contextualized Embeddings: Di dalam lapisan Transformer, vektor kata terus diperbarui mengikuti kalimat sekitarnya sehingga makna menjadi dinamis.
+
+3. PENERAPAN & CONTOH NYATA
+------------------------------------------------------------------------
+1. Kata bahasa Inggris umum biasanya dihitung 1 token, sedangkan kata bahasa daerah yang jarang muncul di data latih bisa terpecah menjadi 3–5 token.
+2. Kesulitan klasik LLM lama saat menghitung jumlah huruf 'r' dalam satu kata karena model melihat potongan token, bukan huruf satu per satu.
+3. Analogi klasik ruang vektor makna: vektor('Raja') - vektor('Pria') + vektor('Wanita') mendekati vektor('Ratu').
+
+4. MANFAAT & TANTANGAN UTAMA
+------------------------------------------------------------------------
+Manfaat & Peluang Utama:
+- Memungkinkan model menangani jutaan variasi kata, istilah teknis baru, kode pemrograman, hingga emoji dengan ukuran kamus tetap terkendali.
+- Representasi embeddings memungkinkan komputer melakukan operasi matematis atas kemiripan makna bahasa.
+- Tokenizer multibahasa modern secara drastis menghemat biaya dan mempercepat respons untuk pengguna non-Inggris.
+
+Tantangan & Risiko Utama:
+- Ketimpangan efisiensi tokenizer membuat biaya token per kalimat pada bahasa berdaya sumber rendah lebih mahal daripada bahasa Inggris.
+- Pemecahan angka menjadi token tak seragam dapat mengganggu ketelitian aritmetika dasar jika tidak dirancang cermat.
+- Perubahan tokenizer mengharuskan pelatihan ulang model sejak awal sehingga sulit diganti di tengah jalan.
+
+5. INTISARI UTAMA
+------------------------------------------------------------------------
+Tokenisasi dan embeddings adalah kamus matematis AI—memahami cara kerjanya menjelaskan banyak perilaku unik, biaya, serta batas kemampuan model bahasa.
+========================================================================

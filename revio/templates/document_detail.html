@@ -1,0 +1,998 @@
+{% extends "base.html" %}
+{% block title %}{% if doc %}{{ doc.name }} — Detail Dokumen · RevIO{% else %}Dokumen Tidak Ditemukan — RevIO{% endif
+%}{% endblock %}
+
+{% block content %}
+{% if doc %}
+<section class="container section-block">
+    <div class="collection-sheet detail-hero-sheet">
+        {% if query %}
+        <div class="detail-back-row">
+            <a class="btn btn-secondary btn-sm" href="{{ url_for('web.search', q=query) }}#hasil-pencarian">
+                <i class="bi bi-arrow-left" aria-hidden="true"></i>
+                <span>Kembali ke Hasil Pencarian</span>
+            </a>
+        </div>
+        {% endif %}
+
+        <div class="detail-identity-row">
+            <span class="collection-3d-wrap detail-icon-box">
+                <img src="{{ url_for('static', filename='assets/3d/revio_logo.png', v=2) }}" alt="Logo RevIO" width="44"
+                    height="44" class="brand-png-logo">
+            </span>
+            <div class="detail-identity-copy">
+                <div class="detail-title-row">
+                    <h1 class="detail-title-dark">{{ doc.name }}</h1>
+                    <span class="format-badge format-{{ doc.format|lower }}">{{ doc.format }}</span>
+                </div>
+                <p class="detail-subtitle-dark">Detail dan Analisis Dokumen · {{ doc.relative_path }}</p>
+            </div>
+        </div>
+
+        {% if doc.similarity_info %}
+        <div class="detail-relevance-banner">
+            <div class="detail-relevance-stats">
+                <span class="stat-pill is-total">Kata kunci: <strong>“{{ query }}”</strong></span>
+                <span class="stat-pill">Cosine Similarity: <strong>{{
+                        doc.similarity_info.cosine_similarity|num_id(4) }}</strong></span>
+                <span class="stat-pill">Kemiripan: <strong>{{ doc.similarity_info.similarity_percent|num_id(2)
+                        }}%</strong></span>
+                <span class="stat-pill">Istilah cocok: <strong>{{ doc.similarity_info.term_weights|length
+                        }}</strong></span>
+            </div>
+            <button type="button" class="btn btn-navy btn-sm" id="jumpToTfidfBtn">
+                <i class="bi bi-calculator" aria-hidden="true"></i>
+                <span>Lihat Perhitungan TF-IDF</span>
+            </button>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+{% if not doc.is_valid %}
+<section class="container section-block">
+    <div class="collection-sheet">
+        <div class="alert-box alert-danger is-flush">
+            <i class="bi bi-exclamation-octagon" aria-hidden="true"></i>
+            <div>
+                <strong>Dokumen Gagal Dibaca</strong>
+                <div>{{ doc.error or "Terjadi kesalahan saat mengekstrak isi dokumen." }}</div>
+            </div>
+        </div>
+    </div>
+</section>
+{% else %}
+<section class="container section-block">
+    <div class="collection-sheet detail-panel-sheet">
+        <div class="detail-panel-head">
+            <div>
+                <h2 class="section-title">Pembaca Dokumen ({{ doc.format }})</h2>
+                <p class="section-subtitle">Pratinjau isi dokumen asli tanpa mengubah file di direktori dataset.</p>
+            </div>
+            {% if doc.format == "PDF" %}
+            <div class="pdf-controls" aria-label="Kontrol tampilan PDF">
+                <span class="stat-pill" id="pdfPageInfo"><strong>{{ doc.pdf_page_count }}</strong> halaman</span>
+                <button type="button" class="btn btn-secondary btn-sm" id="pdfZoomOutBtn"
+                    aria-label="Perkecil tampilan PDF">
+                    <i class="bi bi-zoom-out" aria-hidden="true"></i>
+                </button>
+                <span class="zoom-indicator" id="pdfZoomLabel">100%</span>
+                <button type="button" class="btn btn-secondary btn-sm" id="pdfZoomInBtn"
+                    aria-label="Perbesar tampilan PDF">
+                    <i class="bi bi-zoom-in" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" id="pdfZoomResetBtn">Atur Ulang</button>
+                <a class="btn btn-navy btn-sm" href="{{ url_for('web.document_raw_file', path=doc.relative_path) }}"
+                    target="_blank" rel="noopener">
+                    Buka PDF Asli
+                </a>
+            </div>
+            {% endif %}
+        </div>
+
+        {% if doc.error %}
+        <div class="alert-box alert-danger is-flush">
+            <i class="bi bi-exclamation-octagon" aria-hidden="true"></i>
+            <span>{{ doc.error }}</span>
+        </div>
+        {% elif doc.format == "PDF" %}
+        <div class="reader-viewport is-rounded" id="pdfViewport">
+            <div class="pdf-pages-stack" id="pdfPagesStack">
+                {% for page_num in range(1, doc.pdf_page_count + 1) %}
+                <figure class="pdf-page-card" data-page-number="{{ page_num }}">
+                    <figcaption class="pdf-page-caption">Halaman {{ page_num }} dari {{ doc.pdf_page_count }}
+                    </figcaption>
+                    <img class="pdf-page-img"
+                        src="{{ url_for('web.document_pdf_page', path=doc.relative_path, page=page_num, zoom=1.4) }}"
+                        alt="Halaman {{ page_num }} dari {{ doc.name }}"
+                        loading="{% if page_num <= 2 %}eager{% else %}lazy{% endif %}">
+                </figure>
+                {% endfor %}
+            </div>
+        </div>
+        {% elif doc.format == "DOCX" %}
+        <div class="reader-viewport is-text-view is-rounded">
+            <div class="docx-paragraphs">
+                {% for paragraph in doc.docx_paragraphs %}
+                <p>{{ paragraph }}</p>
+                {% else %}
+                <p class="toolbar-info">Dokumen DOCX tidak memuat paragraf teks.</p>
+                {% endfor %}
+            </div>
+        </div>
+        {% else %}
+        <div class="reader-viewport is-text-view is-rounded">
+            <pre class="txt-pre">{{ doc.txt_raw }}</pre>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<section id="analisis-dokumen" class="container section-block" data-initial-tab="{{ initial_tab }}">
+    <div class="collection-sheet detail-panel-sheet">
+        <div class="detail-panel-head">
+            <div>
+                <h2 class="section-title">Analisis Pengolahan Teks &amp; TF-IDF</h2>
+                <p class="section-subtitle">
+                    Tahapan ekstraksi, preprocessing, frekuensi kata dasar, dan perhitungan bobot TF-IDF dokumen.
+                </p>
+            </div>
+        </div>
+
+        <div class="analysis-tabs-pill" role="tablist" aria-label="Analisis Pengolahan Teks dan TF-IDF">
+            <button type="button" class="analysis-tab-btn{% if initial_tab == 'ekstraksi' %} is-active{% endif %}"
+                role="tab" data-analysis-tab="ekstraksi"
+                aria-selected="{{ 'true' if initial_tab == 'ekstraksi' else 'false' }}">
+                Ekstraksi Teks
+            </button>
+            <button type="button" class="analysis-tab-btn{% if initial_tab == 'preprocessing' %} is-active{% endif %}"
+                role="tab" data-analysis-tab="preprocessing"
+                aria-selected="{{ 'true' if initial_tab == 'preprocessing' else 'false' }}">
+                Preprocessing
+            </button>
+            <button type="button" class="analysis-tab-btn{% if initial_tab == 'stemming' %} is-active{% endif %}"
+                role="tab" data-analysis-tab="stemming"
+                aria-selected="{{ 'true' if initial_tab == 'stemming' else 'false' }}">
+                Hasil Stemming
+            </button>
+            <button type="button" class="analysis-tab-btn{% if initial_tab == 'frekuensi' %} is-active{% endif %}"
+                role="tab" data-analysis-tab="frekuensi"
+                aria-selected="{{ 'true' if initial_tab == 'frekuensi' else 'false' }}">
+                Frekuensi Kata Dasar
+            </button>
+            <button type="button"
+                class="analysis-tab-btn is-tfidf-tab{% if initial_tab == 'tfidf' %} is-active{% endif %}" role="tab"
+                data-analysis-tab="tfidf" aria-selected="{{ 'true' if initial_tab == 'tfidf' else 'false' }}">
+                <i class="bi bi-calculator" aria-hidden="true"></i>
+                <span>Perhitungan TF-IDF</span>
+            </button>
+        </div>
+
+        <section class="analysis-tab-panel" data-analysis-panel="ekstraksi" {% if initial_tab !='ekstraksi' %}hidden{%
+            endif %}>
+            <div class="chart-header-row">
+                <span class="stat-pill">Jumlah kata hasil ekstraksi: <strong>{{ doc.word_count }}</strong> kata</span>
+                <button type="button" class="btn btn-secondary btn-sm" id="copyExtractedBtn">
+                    <i class="bi bi-clipboard" aria-hidden="true"></i>
+                    <span>Salin Teks</span>
+                </button>
+            </div>
+            <pre id="extractedTextPre" class="txt-pre prep-stage-box is-tall">{{ doc.extracted_text }}</pre>
+        </section>
+
+        <section class="analysis-tab-panel" data-analysis-panel="preprocessing" {% if initial_tab !='preprocessing'
+            %}hidden{% endif %}>
+            <div class="prep-stage-grid">
+                <div class="prep-stage-card">
+                    <div class="prep-stage-head">
+                        <h4>1. Case Folding</h4>
+                        <span class="stat-pill">{{ doc.analysis.case_folded|length }} karakter</span>
+                    </div>
+                    <div class="prep-stage-box">{{ doc.analysis.case_folded or "-" }}</div>
+                </div>
+
+                <div class="prep-stage-card">
+                    <div class="prep-stage-head">
+                        <h4>2. Tokenizing</h4>
+                        <span class="stat-pill">{{ doc.analysis.before_filtering_count }} token</span>
+                    </div>
+                    <div class="prep-stage-box">{{ doc.analysis.tokens_before_filtering|join(" · ") or "-" }}</div>
+                </div>
+
+                <div class="prep-stage-card">
+                    <div class="prep-stage-head">
+                        <h4>3. Filtering (Stopword Removal)</h4>
+                        <span class="stat-pill">{{ doc.analysis.after_filtering_count }} lolos · {{
+                            doc.analysis.filtered_out_count }} dihapus</span>
+                    </div>
+                    <span class="prep-sub-label">Token Dipertahankan</span>
+                    <div class="prep-stage-box">{{ doc.analysis.tokens_after_filtering|join(" · ") or "-" }}</div>
+
+                    <span class="prep-sub-label is-removed">Stopword yang Dihapus ({{ doc.analysis.removed_stopwords|length }} kata unik)</span>
+                    <div class="prep-stage-box is-removed">
+                        {% if doc.analysis.removed_stopwords %}
+                        <div class="removed-sw-list">
+                            {% for sw in doc.analysis.removed_stopwords %}
+                            <span class="removed-sw-chip">{{ sw }}</span>
+                            {% endfor %}
+                        </div>
+                        {% else %}
+                        -
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="prep-stage-card">
+                    <div class="prep-stage-head">
+                        <h4>4. Stemming</h4>
+                        <span class="stat-pill">{{ doc.analysis.stemmed_count }} token dasar</span>
+                    </div>
+                    <div class="prep-stage-box">{{ doc.analysis.stemmed_tokens|join(" · ") or "-" }}</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="analysis-tab-panel" data-analysis-panel="stemming" {% if initial_tab !='stemming' %}hidden{%
+            endif %}>
+            <div class="collection-toolbar">
+                <div class="control-input-wrap">
+                    <i class="bi bi-search" aria-hidden="true"></i>
+                    <input id="stemSearchInput" class="control-input" type="search"
+                        placeholder="Cari kata awal atau kata dasar..." autocomplete="off">
+                </div>
+                <span class="toolbar-info" id="stemDisplayInfo">
+                    <span class="num-font">{{ doc.analysis.stemming_pairs|length }}</span> pasangan kata (<span
+                        class="num-font">{{ doc.analysis.changed_stem_count }}</span> berubah)
+                </span>
+            </div>
+
+            <div class="soft-table-wrap">
+                <table class="data-table is-soft" id="stemmingTable">
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Kata Awal</th>
+                            <th>Kata Dasar</th>
+                        </tr>
+                    </thead>
+                    <tbody id="stemmingTableBody">
+                        {% for pair in doc.analysis.stemming_pairs[:25] %}
+                        <tr>
+                            <td class="num-font">{{ loop.index }}</td>
+                            <td>{{ pair.original }}</td>
+                            <td><strong>{{ pair.stemmed }}</strong></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination-bar collection-pagination">
+                <span class="toolbar-info" id="stemPageSummary">Halaman 1</span>
+                <div class="pagination-controls" id="stemPaginationControls"></div>
+            </div>
+        </section>
+
+        <section class="analysis-tab-panel" data-analysis-panel="frekuensi" {% if initial_tab !='frekuensi' %}hidden{%
+            endif %}>
+            <div class="search-panel-stats tab-summary-pills" aria-label="Ringkasan kata dasar">
+                <span class="stat-pill is-total">Kata Dasar Unik <strong>{{ doc.analysis.unique_root_count
+                        }}</strong></span>
+                <span class="stat-pill">Total Kemunculan <strong>{{ doc.analysis.total_root_occurrences
+                        }}</strong></span>
+            </div>
+
+            <div class="collection-toolbar">
+                <div class="control-input-wrap">
+                    <i class="bi bi-search" aria-hidden="true"></i>
+                    <input id="rootWordSearchInput" class="control-input" type="search" placeholder="Cari kata dasar..."
+                        autocomplete="off">
+                </div>
+                <span class="toolbar-info" id="rootWordDisplayInfo"></span>
+            </div>
+
+            <div class="soft-table-wrap">
+                <table class="data-table is-soft" id="rootWordsTable">
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Kata Dasar</th>
+                            <th>Frekuensi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rootWordsTableBody">
+                        {% for rw in doc.analysis.root_words[:25] %}
+                        <tr>
+                            <td class="num-font">{{ loop.index }}</td>
+                            <td><strong>{{ rw.term }}</strong></td>
+                            <td class="num-font">{{ rw.count }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination-bar collection-pagination">
+                <span class="toolbar-info" id="rootWordPageSummary">Halaman 1</span>
+                <div class="pagination-controls" id="rootWordPaginationControls"></div>
+            </div>
+        </section>
+
+        <section class="analysis-tab-panel" data-analysis-panel="tfidf" {% if initial_tab !='tfidf' %}hidden{% endif %}>
+            {% if doc.similarity_info %}
+            <div class="tfidf-highlight-card">
+                <div class="tfidf-highlight-head">
+                    <div>
+                        <h3 class="tfidf-highlight-title">Rincian Perhitungan TF-IDF terhadap Kata Kunci “{{ query }}”</h3>
+                    </div>
+                    <div class="search-panel-stats">
+                        <span class="stat-pill is-total">Total Dokumen (N) <strong>{{ doc.similarity_info.total_documents }}</strong></span>
+                        <span class="stat-pill">Kosakata <strong>{{ doc.similarity_info.vocabulary_size }}</strong> kata</span>
+                    </div>
+                </div>
+
+                <ol class="calc-steps-list" aria-label="Tahapan perhitungan TF-IDF dan Cosine Similarity">
+                    <li class="calc-step-item">
+                        <span class="calc-step-num" aria-hidden="true">1</span>
+                        <div class="calc-step-body">
+                            <div class="calc-step-head">
+                                <h4>Term Frequency (TF)</h4>
+                            </div>
+                            <div class="math-step-box">
+                                <span class="math-section-label">Rumus:</span>
+                                <div class="math-align-grid">
+                                    <span class="math-lhs">TF(t, d)</span>
+                                    <span class="math-op">=</span>
+                                    <span class="math-rhs">jumlah kemunculan kata t pada dokumen d</span>
+                                </div>
+
+                                {% if doc.similarity_info.term_weights %}
+                                <span class="math-section-label is-spaced">Perhitungan:</span>
+                                {% for tw in doc.similarity_info.term_weights %}
+                                <div class="math-term-block">
+                                    <span class="math-term-caption">Kata “{{ tw.term }}”</span>
+                                    <div class="math-align-grid">
+                                        <span class="math-lhs">TF({{ tw.term }}, Q)</span>
+                                        <span class="math-op">=</span>
+                                        <span class="math-rhs"><span class="tfidf-weight-pill num-font">{{ tw.query_tf }}</span></span>
+
+                                        <span class="math-lhs">TF({{ tw.term }}, D)</span>
+                                        <span class="math-op">=</span>
+                                        <span class="math-rhs"><span class="tfidf-weight-pill is-strong num-font">{{ tw.document_tf }}</span></span>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                                {% endif %}
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="calc-step-item">
+                        <span class="calc-step-num" aria-hidden="true">2</span>
+                        <div class="calc-step-body">
+                            <div class="calc-step-head">
+                                <h4>Document Frequency (DF) &amp; Inverse Document Frequency (IDF)</h4>
+                            </div>
+                            <div class="math-step-box">
+                                <span class="math-section-label">Rumus:</span>
+                                <div class="math-align-grid">
+                                    <span class="math-lhs">IDF(t)</span>
+                                    <span class="math-op">=</span>
+                                    <span class="math-rhs">
+                                        <span>ln</span>
+                                        <span class="math-paren">(</span>
+                                        <span class="math-frac">
+                                            <span class="math-num">1 + N</span>
+                                            <span class="math-den">1 + df<sub>t</sub></span>
+                                        </span>
+                                        <span class="math-paren">)</span>
+                                        <span class="math-op">+</span>
+                                        <span>1</span>
+                                    </span>
+                                </div>
+
+                                {% if doc.similarity_info.term_weights %}
+                                <span class="math-section-label is-spaced">Perhitungan:</span>
+                                {% for tw in doc.similarity_info.term_weights %}
+                                {% set num_val = 1 + doc.similarity_info.total_documents %}
+                                {% set den_val = 1 + tw.df %}
+                                {% set ratio_val = num_val / den_val %}
+                                <div class="math-term-block">
+                                    <span class="math-term-caption">Kata “{{ tw.term }}” (N = {{ doc.similarity_info.total_documents }}, df = {{ tw.df }})</span>
+                                    <div class="math-align-grid">
+                                        <span class="math-lhs">IDF({{ tw.term }})</span>
+                                        <span class="math-op">=</span>
+                                        <span class="math-rhs">
+                                            <span>ln</span>
+                                            <span class="math-paren">(</span>
+                                            <span class="math-frac">
+                                                <span class="math-num num-font">1 + {{ doc.similarity_info.total_documents }}</span>
+                                                <span class="math-den num-font">1 + {{ tw.df }}</span>
+                                            </span>
+                                            <span class="math-paren">)</span>
+                                            <span class="math-op">+</span>
+                                            <span>1</span>
+                                        </span>
+
+                                        <span class="math-lhs"></span>
+                                        <span class="math-op">=</span>
+                                        <span class="math-rhs">
+                                            <span>ln</span>
+                                            <span class="math-paren">(</span>
+                                            <span class="math-frac">
+                                                <span class="math-num num-font">{{ num_val }}</span>
+                                                <span class="math-den num-font">{{ den_val }}</span>
+                                            </span>
+                                            <span class="math-paren">)</span>
+                                            <span class="math-op">+</span>
+                                            <span>1</span>
+                                        </span>
+
+                                        <span class="math-lhs"></span>
+                                        <span class="math-op">=</span>
+                                        <span class="math-rhs">
+                                            <span class="num-font">ln({{ ratio_val|num_id(4) }})</span>
+                                            <span class="math-op">+</span>
+                                            <span>1</span>
+                                        </span>
+
+                                        <span class="math-lhs"></span>
+                                        <span class="math-op">=</span>
+                                        <span class="math-rhs"><span class="tfidf-weight-pill is-strong num-font">{{ tw.idf|num_id(4) }}</span></span>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                                {% endif %}
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="calc-step-item">
+                        <span class="calc-step-num" aria-hidden="true">3</span>
+                        <div class="calc-step-body">
+                            <div class="calc-step-head">
+                                <h4>Pembobotan TF-IDF (Vector Space Model)</h4>
+                            </div>
+                            <div class="math-step-box">
+                                <span class="math-section-label">Rumus:</span>
+                                <div class="math-align-grid">
+                                    <span class="math-lhs">W(t, d)</span>
+                                    <span class="math-op">=</span>
+                                    <span class="math-rhs">
+                                        <span>TF(t, d)</span>
+                                        <span class="math-op">×</span>
+                                        <span>IDF(t)</span>
+                                    </span>
+                                </div>
+
+                                {% if doc.similarity_info.term_weights %}
+                                <span class="math-section-label is-spaced">Perhitungan:</span>
+                                {% for tw in doc.similarity_info.term_weights %}
+                                <div class="math-term-block">
+                                    <span class="math-term-caption">Kata “{{ tw.term }}”</span>
+                                    <div class="math-align-grid">
+                                        <span class="math-lhs">W<sub>Q</sub>({{ tw.term }})</span>
+                                        <span class="math-op">=</span>
+                                        <span class="math-rhs">
+                                            <span class="num-font">{{ tw.query_tf }}</span>
+                                            <span class="math-op">×</span>
+                                            <span class="num-font">{{ tw.idf|num_id(4) }}</span>
+                                        </span>
+
+                                        <span class="math-lhs"></span>
+                                        <span class="math-op">=</span>
+                                        <span class="math-rhs"><span class="tfidf-weight-pill num-font">{{ tw.query_weight|num_id(4) }}</span></span>
+
+                                        <span class="math-lhs">W<sub>D</sub>({{ tw.term }})</span>
+                                        <span class="math-op">=</span>
+                                        <span class="math-rhs">
+                                            <span class="num-font">{{ tw.document_tf }}</span>
+                                            <span class="math-op">×</span>
+                                            <span class="num-font">{{ tw.idf|num_id(4) }}</span>
+                                        </span>
+
+                                        <span class="math-lhs"></span>
+                                        <span class="math-op">=</span>
+                                        <span class="math-rhs"><span class="tfidf-weight-pill is-strong num-font">{{ tw.document_weight|num_id(4) }}</span></span>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                                {% endif %}
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="calc-step-item">
+                        <span class="calc-step-num" aria-hidden="true">4</span>
+                        <div class="calc-step-body">
+                            <div class="calc-step-head">
+                                <h4>Perkalian Titik (Q · D) &amp; Panjang Vektor</h4>
+                            </div>
+                            <div class="math-step-box">
+                                <span class="math-section-label">Rumus:</span>
+                                <div class="math-align-grid">
+                                    <span class="math-lhs">Q · D</span>
+                                    <span class="math-op">=</span>
+                                    <span class="math-rhs">Σ (W<sub>Q</sub> × W<sub>D</sub>)</span>
+
+                                    <span class="math-lhs">||Q||</span>
+                                    <span class="math-op">=</span>
+                                    <span class="math-rhs"><span>√(Σ W<sub>Q</sub><sup>2</sup>)</span></span>
+
+                                    <span class="math-lhs">||D||</span>
+                                    <span class="math-op">=</span>
+                                    <span class="math-rhs"><span>√(Σ W<sub>D</sub><sup>2</sup>)</span></span>
+                                </div>
+
+                                <span class="math-section-label is-spaced">Perhitungan:</span>
+                                <div class="math-term-block">
+                                    <span class="math-term-caption">Perkalian Titik (Q · D)</span>
+                                    <div class="math-align-grid">
+                                        <span class="math-lhs">Q · D</span>
+                                        <span class="math-op">=</span>
+                                        <span class="math-rhs num-font">
+                                            {%- if doc.similarity_info.term_weights -%}
+                                            {%- for tw in doc.similarity_info.term_weights -%}
+                                            ({{ tw.query_weight|num_id(4) }} × {{ tw.document_weight|num_id(4) }}){% if not loop.last %} + {% endif %}
+                                            {%- endfor -%}
+                                            {%- else -%}0{%- endif -%}
+                                        </span>
+
+                                        <span class="math-lhs"></span>
+                                        <span class="math-op">=</span>
+                                        <span class="math-rhs"><span class="tfidf-weight-pill is-strong num-font">{{ doc.similarity_info.dot_product|num_id(4) }}</span></span>
+                                    </div>
+                                </div>
+
+                                <div class="math-term-block">
+                                    <span class="math-term-caption">Panjang Vektor Query (||Q||) — dari {{ doc.similarity_info.term_weights|length }} kata kunci</span>
+                                    <div class="math-align-grid">
+                                        <span class="math-lhs">||Q||</span>
+                                        <span class="math-op">=</span>
+                                        <span class="math-rhs num-font">
+                                            <span>√(
+                                            {%- if doc.similarity_info.term_weights -%}
+                                            {%- for tw in doc.similarity_info.term_weights -%}
+                                            {{ tw.query_weight|num_id(4) }}<sup>2</sup>{% if not loop.last %} + {% endif %}
+                                            {%- endfor -%}
+                                            {%- else -%}0{%- endif -%}
+                                            )</span>
+                                        </span>
+
+                                        <span class="math-lhs"></span>
+                                        <span class="math-op">=</span>
+                                        <span class="math-rhs num-font">√({{ doc.similarity_info.query_norm_sq|num_id(4) }})</span>
+
+                                        <span class="math-lhs"></span>
+                                        <span class="math-op">=</span>
+                                        <span class="math-rhs"><span class="tfidf-weight-pill num-font">{{ doc.similarity_info.query_norm|num_id(4) }}</span></span>
+                                    </div>
+                                </div>
+
+                                <div class="math-term-block">
+                                    <span class="math-term-caption">Panjang Vektor Dokumen (||D||) — jumlah kuadrat bobot seluruh {{ doc.similarity_info.document_term_count }} kata dasar unik di dokumen ini</span>
+                                    <div class="math-align-grid">
+                                        <span class="math-lhs">||D||</span>
+                                        <span class="math-op">=</span>
+                                        <span class="math-rhs num-font">
+                                            <span>√(
+                                            {%- for dw in doc.similarity_info.top_document_weights[:3] -%}
+                                            {{ dw.weight|num_id(4) }}<sup>2</sup>{% if not loop.last %} + {% endif %}
+                                            {%- endfor -%}
+                                            {%- if doc.similarity_info.document_term_count > 3 %} + … ({{ doc.similarity_info.document_term_count - 3 }} kata lainnya){% endif -%}
+                                            )</span>
+                                        </span>
+
+                                        <span class="math-lhs"></span>
+                                        <span class="math-op">=</span>
+                                        <span class="math-rhs num-font">√({{ doc.similarity_info.document_norm_sq|num_id(4) }})</span>
+
+                                        <span class="math-lhs"></span>
+                                        <span class="math-op">=</span>
+                                        <span class="math-rhs"><span class="tfidf-weight-pill num-font">{{ doc.similarity_info.document_norm|num_id(4) }}</span></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="calc-step-item is-final-step">
+                        <span class="calc-step-num" aria-hidden="true">5</span>
+                        <div class="calc-step-body">
+                            <div class="calc-step-head">
+                                <h4>Perhitungan Akhir Cosine Similarity</h4>
+                            </div>
+                            {% set denom_prod = (doc.similarity_info.query_norm * doc.similarity_info.document_norm)|round(4) %}
+                            <div class="cosine-showcase-box is-inline-step">
+                                <div class="cosine-formula-block">
+                                    <span class="math-section-label">Rumus:</span>
+                                    <div class="math-align-grid">
+                                        <span class="math-lhs">Cosine(Q, D)</span>
+                                        <span class="math-op">=</span>
+                                        <span class="math-rhs">
+                                            <span class="math-frac">
+                                                <span class="math-num">Q · D</span>
+                                                <span class="math-den">||Q|| × ||D||</span>
+                                            </span>
+                                        </span>
+                                    </div>
+
+                                    <span class="math-section-label is-spaced">Perhitungan:</span>
+                                    <div class="math-align-grid">
+                                        <span class="math-lhs">Cosine(Q, D)</span>
+                                        <span class="math-op">=</span>
+                                        <span class="math-rhs">
+                                            <span class="math-frac">
+                                                <span class="math-num num-font">{{ doc.similarity_info.dot_product|num_id(4) }}</span>
+                                                <span class="math-den num-font">{{ doc.similarity_info.query_norm|num_id(4) }} × {{ doc.similarity_info.document_norm|num_id(4) }}</span>
+                                            </span>
+                                        </span>
+
+                                        <span class="math-lhs"></span>
+                                        <span class="math-op">=</span>
+                                        <span class="math-rhs">
+                                            <span class="math-frac">
+                                                <span class="math-num num-font">{{ doc.similarity_info.dot_product|num_id(4) }}</span>
+                                                <span class="math-den num-font">{{ denom_prod|num_id(4) }}</span>
+                                            </span>
+                                        </span>
+
+                                        <span class="math-lhs"></span>
+                                        <span class="math-op">=</span>
+                                        <span class="math-rhs"><span class="tfidf-weight-pill is-strong num-font">{{ doc.similarity_info.cosine_similarity|num_id(4) }} ({{ doc.similarity_info.similarity_percent|num_id(2) }}%)</span></span>
+                                    </div>
+                                </div>
+                                <div class="cosine-result-badge">
+                                    <span class="cosine-result-label">Skor Kemiripan</span>
+                                    <strong class="cosine-result-value num-font">{{ doc.similarity_info.similarity_percent|num_id(2) }}%</strong>
+                                    <span class="cosine-result-raw num-font">Nilai Cosine: {{ doc.similarity_info.cosine_similarity|num_id(4) }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                </ol>
+
+                <div class="calc-table-section">
+                    <div class="chart-header-row">
+                        <h4 class="chart-title">Tabel Representasi Perhitungan</h4>
+                        <span class="toolbar-info">Ringkasan hasil perhitungan setiap kata kunci</span>
+                    </div>
+                    {% if doc.similarity_info.term_weights %}
+                    <div class="soft-table-wrap">
+                        <table class="data-table is-soft" id="queryTfidfTable">
+                            <thead>
+                                <tr>
+                                    <th>Kata Dasar</th>
+                                    <th class="col-num">TF Query</th>
+                                    <th class="col-num">TF Dokumen</th>
+                                    <th class="col-num">DF</th>
+                                    <th class="col-num">IDF</th>
+                                    <th class="col-num">Bobot Query (W<sub>Q</sub>)</th>
+                                    <th class="col-num">Bobot Dokumen (W<sub>D</sub>)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for tw in doc.similarity_info.term_weights %}
+                                <tr class="{% if tw.contribution > 0 %}is-highlighted-row{% endif %}">
+                                    <td>
+                                        <strong>{{ tw.term }}</strong>
+                                        {% if tw.contribution > 0 %}
+                                        <span class="match-query-pill">Cocok</span>
+                                        {% endif %}
+                                    </td>
+                                    <td class="col-num">{{ tw.query_tf }}</td>
+                                    <td class="col-num">{{ tw.document_tf }}</td>
+                                    <td class="col-num">{{ tw.df }}</td>
+                                    <td class="col-num">{{ tw.idf|num_id(4) }}</td>
+                                    <td class="col-num">
+                                        <span class="tfidf-weight-pill num-font">{{ tw.query_weight|num_id(4) }}</span>
+                                    </td>
+                                    <td class="col-num">
+                                        <span class="tfidf-weight-pill{% if tw.document_weight > 0 %} is-strong{% endif %} num-font">
+                                            {{ tw.document_weight|num_id(4) }}
+                                        </span>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <p class="toolbar-info">Tidak ada kata dasar dari kata kunci pencarian yang beririsan dengan dokumen ini.</p>
+                    {% endif %}
+                </div>
+            </div>
+            {% elif doc.tfidf_info %}
+            <div class="tfidf-highlight-card">
+                <div class="tfidf-highlight-head">
+                    <div>
+                        <h3 class="tfidf-highlight-title">Tahapan Pembobotan TF-IDF Dokumen Ini</h3>
+                    </div>
+                    <div class="search-panel-stats">
+                        <span class="stat-pill is-total">Total Dokumen (N) <strong>{{ doc.tfidf_info.total_documents }}</strong></span>
+                        <span class="stat-pill">Panjang Vektor ||D|| <strong>{{ doc.tfidf_info.document_norm|num_id(4) }}</strong></span>
+                    </div>
+                </div>
+
+                {% set sample_terms = doc.tfidf_info.term_weights[:2] %}
+                <ol class="calc-steps-list" aria-label="Tahapan perhitungan TF-IDF dokumen">
+                    <li class="calc-step-item">
+                        <span class="calc-step-num" aria-hidden="true">1</span>
+                        <div class="calc-step-body">
+                            <div class="calc-step-head">
+                                <h4>Term Frequency (TF)</h4>
+                            </div>
+                            <div class="math-step-box">
+                                <span class="math-section-label">Rumus:</span>
+                                <div class="math-align-grid">
+                                    <span class="math-lhs">TF(t, d)</span>
+                                    <span class="math-op">=</span>
+                                    <span class="math-rhs">jumlah kemunculan kata t pada dokumen ini</span>
+                                </div>
+
+                                <span class="math-section-label is-spaced">Perhitungan:</span>
+                                {% for item in sample_terms %}
+                                <div class="math-term-block">
+                                    <span class="math-term-caption">Kata “{{ item.term }}”</span>
+                                    <div class="math-align-grid">
+                                        <span class="math-lhs">TF({{ item.term }})</span>
+                                        <span class="math-op">=</span>
+                                        <span class="math-rhs"><span class="tfidf-weight-pill is-strong num-font">{{ item.tf }}</span></span>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="calc-step-item">
+                        <span class="calc-step-num" aria-hidden="true">2</span>
+                        <div class="calc-step-body">
+                            <div class="calc-step-head">
+                                <h4>Document Frequency (DF) &amp; Inverse Document Frequency (IDF)</h4>
+                            </div>
+                            <div class="math-step-box">
+                                <span class="math-section-label">Rumus:</span>
+                                <div class="math-align-grid">
+                                    <span class="math-lhs">IDF(t)</span>
+                                    <span class="math-op">=</span>
+                                    <span class="math-rhs">
+                                        <span>ln</span>
+                                        <span class="math-paren">(</span>
+                                        <span class="math-frac">
+                                            <span class="math-num">1 + N</span>
+                                            <span class="math-den">1 + df<sub>t</sub></span>
+                                        </span>
+                                        <span class="math-paren">)</span>
+                                        <span class="math-op">+</span>
+                                        <span>1</span>
+                                    </span>
+                                </div>
+
+                                <span class="math-section-label is-spaced">Perhitungan:</span>
+                                {% for item in sample_terms %}
+                                {% set num_val = 1 + doc.tfidf_info.total_documents %}
+                                {% set den_val = 1 + item.df %}
+                                {% set ratio_val = num_val / den_val %}
+                                <div class="math-term-block">
+                                    <span class="math-term-caption">Kata “{{ item.term }}” (N = {{ doc.tfidf_info.total_documents }}, df = {{ item.df }})</span>
+                                    <div class="math-align-grid">
+                                        <span class="math-lhs">IDF({{ item.term }})</span>
+                                        <span class="math-op">=</span>
+                                        <span class="math-rhs">
+                                            <span>ln</span>
+                                            <span class="math-paren">(</span>
+                                            <span class="math-frac">
+                                                <span class="math-num num-font">1 + {{ doc.tfidf_info.total_documents }}</span>
+                                                <span class="math-den num-font">1 + {{ item.df }}</span>
+                                            </span>
+                                            <span class="math-paren">)</span>
+                                            <span class="math-op">+</span>
+                                            <span>1</span>
+                                        </span>
+
+                                        <span class="math-lhs"></span>
+                                        <span class="math-op">=</span>
+                                        <span class="math-rhs">
+                                            <span>ln</span>
+                                            <span class="math-paren">(</span>
+                                            <span class="math-frac">
+                                                <span class="math-num num-font">{{ num_val }}</span>
+                                                <span class="math-den num-font">{{ den_val }}</span>
+                                            </span>
+                                            <span class="math-paren">)</span>
+                                            <span class="math-op">+</span>
+                                            <span>1</span>
+                                        </span>
+
+                                        <span class="math-lhs"></span>
+                                        <span class="math-op">=</span>
+                                        <span class="math-rhs">
+                                            <span class="num-font">ln({{ ratio_val|num_id(4) }})</span>
+                                            <span class="math-op">+</span>
+                                            <span>1</span>
+                                        </span>
+
+                                        <span class="math-lhs"></span>
+                                        <span class="math-op">=</span>
+                                        <span class="math-rhs"><span class="tfidf-weight-pill is-strong num-font">{{ item.idf|num_id(4) }}</span></span>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="calc-step-item is-final-step">
+                        <span class="calc-step-num" aria-hidden="true">3</span>
+                        <div class="calc-step-body">
+                            <div class="calc-step-head">
+                                <h4>Bobot TF-IDF &amp; Panjang Vektor Dokumen (||D||)</h4>
+                            </div>
+                            <div class="math-step-box">
+                                <span class="math-section-label">Rumus:</span>
+                                <div class="math-align-grid">
+                                    <span class="math-lhs">W(t, d)</span>
+                                    <span class="math-op">=</span>
+                                    <span class="math-rhs">
+                                        <span>TF(t, d)</span>
+                                        <span class="math-op">×</span>
+                                        <span>IDF(t)</span>
+                                    </span>
+                                </div>
+
+                                <span class="math-section-label is-spaced">Perhitungan:</span>
+                                {% for item in sample_terms %}
+                                <div class="math-term-block">
+                                    <span class="math-term-caption">Kata “{{ item.term }}”</span>
+                                    <div class="math-align-grid">
+                                        <span class="math-lhs">W({{ item.term }})</span>
+                                        <span class="math-op">=</span>
+                                        <span class="math-rhs">
+                                            <span class="num-font">{{ item.tf }}</span>
+                                            <span class="math-op">×</span>
+                                            <span class="num-font">{{ item.idf|num_id(4) }}</span>
+                                        </span>
+
+                                        <span class="math-lhs"></span>
+                                        <span class="math-op">=</span>
+                                        <span class="math-rhs"><span class="tfidf-weight-pill is-strong num-font">{{ item.weight|num_id(4) }}</span></span>
+                                    </div>
+                                </div>
+                                {% endfor %}
+
+                                <div class="math-term-block">
+                                    <span class="math-term-caption">Panjang Vektor Dokumen (||D||) — jumlah kuadrat bobot seluruh {{ doc.tfidf_info.unique_terms_count }} kata dasar unik di dokumen ini</span>
+                                    <div class="math-align-grid">
+                                        <span class="math-lhs">||D||</span>
+                                        <span class="math-op">=</span>
+                                        <span class="math-rhs num-font">
+                                            <span>√(
+                                            {%- for dw in doc.tfidf_info.term_weights[:3] -%}
+                                            {{ dw.weight|num_id(4) }}<sup>2</sup>{% if not loop.last %} + {% endif %}
+                                            {%- endfor -%}
+                                            {%- if doc.tfidf_info.unique_terms_count > 3 %} + … ({{ doc.tfidf_info.unique_terms_count - 3 }} kata lainnya){% endif -%}
+                                            )</span>
+                                        </span>
+
+                                        <span class="math-lhs"></span>
+                                        <span class="math-op">=</span>
+                                        <span class="math-rhs num-font">√({{ doc.tfidf_info.document_norm_sq|num_id(4) }})</span>
+
+                                        <span class="math-lhs"></span>
+                                        <span class="math-op">=</span>
+                                        <span class="math-rhs"><span class="tfidf-weight-pill is-strong num-font">{{ doc.tfidf_info.document_norm|num_id(4) }}</span></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+            {% endif %}
+
+            {% if doc.tfidf_info %}
+            <div class="tfidf-corpus-block">
+                <div class="calc-formula-bar">
+                    <div>
+                        <h4 class="chart-title">Tabel Bobot TF-IDF Seluruh Kata Dasar Dokumen</h4>
+                    </div>
+                    <div class="search-panel-stats" aria-label="Ringkasan TF-IDF dokumen">
+                        <span class="stat-pill is-total">Total Dokumen (N) <strong>{{ doc.tfidf_info.total_documents }}</strong></span>
+                        <span class="stat-pill">Kosakata Korpus <strong>{{ doc.tfidf_info.vocabulary_size }}</strong></span>
+                        <span class="stat-pill">Kata Dasar Dokumen <strong>{{ doc.tfidf_info.unique_terms_count }}</strong></span>
+                        <span class="stat-pill">Panjang Vektor ||D|| <strong>{{ doc.tfidf_info.document_norm|num_id(4) }}</strong></span>
+                    </div>
+                </div>
+
+                <div class="collection-toolbar">
+                    <div class="control-input-wrap">
+                        <i class="bi bi-search" aria-hidden="true"></i>
+                        <input id="tfidfSearchInput" class="control-input" type="search"
+                            placeholder="Cari kata dasar pada tabel TF-IDF..." autocomplete="off">
+                    </div>
+                    <span class="toolbar-info" id="tfidfDisplayInfo">
+                        Menampilkan 1–{{ [25, doc.tfidf_info.term_weights|length]|min }} dari {{ doc.tfidf_info.term_weights|length }} kata dasar
+                    </span>
+                </div>
+
+                <div class="soft-table-wrap">
+                    <table class="data-table is-soft" id="docTfidfTable">
+                        <thead>
+                            <tr>
+                                <th>No.</th>
+                                <th>Kata Dasar</th>
+                                <th class="col-num">TF</th>
+                                <th class="col-num">DF</th>
+                                <th class="col-num">IDF</th>
+                                <th class="col-num">Bobot TF-IDF</th>
+                            </tr>
+                        </thead>
+                        <tbody id="docTfidfTableBody">
+                            {% set matched_list = doc.similarity_info.preprocessed_query if doc.similarity_info else [] %}
+                            {% for item in doc.tfidf_info.term_weights[:25] %}
+                            <tr class="{% if item.term in matched_list %}is-highlighted-row{% endif %}">
+                                <td class="num-font">{{ loop.index }}</td>
+                                <td>
+                                    <strong>{{ item.term }}</strong>
+                                    {% if item.term in matched_list %}
+                                    <span class="match-query-pill">Kata Kunci</span>
+                                    {% endif %}
+                                </td>
+                                <td class="col-num">{{ item.tf }}</td>
+                                <td class="col-num">{{ item.df }}</td>
+                                <td class="col-num">{{ item.idf|num_id(4) }}</td>
+                                <td class="col-num">
+                                    <span class="tfidf-weight-pill{% if item.term in matched_list or loop.index <= 3 %} is-strong{% endif %}">
+                                        {{ item.weight|num_id(4) }}
+                                    </span>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="pagination-bar collection-pagination">
+                    <span class="toolbar-info" id="tfidfPageSummary">Halaman 1</span>
+                    <div class="pagination-controls" id="tfidfPaginationControls"></div>
+                </div>
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <h3>Data TF-IDF Belum Tersedia</h3>
+                <p>Dokumen ini tidak memiliki kata dasar terindeks pada korpus.</p>
+            </div>
+            {% endif %}
+        </section>
+    </div>
+</section>
+
+<textarea id="stemmingPairsData" hidden>{{ doc.analysis.stemming_pairs | tojson }}</textarea>
+<textarea id="rootWordsData" hidden>{{ doc.analysis.root_words | tojson }}</textarea>
+<textarea id="docTfidfData" hidden>{{ (doc.tfidf_info.term_weights if doc.tfidf_info else []) | tojson }}</textarea>
+<textarea id="matchedTermsData"
+    hidden>{{ (doc.similarity_info.preprocessed_query if doc.similarity_info else []) | tojson }}</textarea>
+{% endif %}
+
+{% else %}
+<section class="container section-block">
+    <div class="collection-sheet empty-state">
+        <div class="empty-icon">
+            <i class="bi bi-file-earmark-x" aria-hidden="true"></i>
+        </div>
+        <h3>Dokumen Tidak Ditemukan</h3>
+        <p>File yang diminta tidak tersedia di direktori dataset atau alamat dokumen tidak valid.</p>
+        <div class="empty-state-action">
+            <a class="btn btn-navy btn-sm" href="{{ url_for('web.collection') }}">
+                Kembali ke Koleksi Dokumen
+            </a>
+        </div>
+    </div>
+</section>
+{% endif %}
+{% endblock %}
+
+{% block page_scripts %}
+<script src="{{ url_for('static', filename='js/document_detail.js', v=8) }}" defer></script>
+{% endblock %}

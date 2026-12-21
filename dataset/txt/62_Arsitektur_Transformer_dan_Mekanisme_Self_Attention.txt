@@ -1,0 +1,41 @@
+========================================================================
+ARTIFICIAL INTELLIGENCE | TOPIK #62
+KATEGORI: Pemrosesan Bahasa Alami (NLP) & Visi Komputer
+========================================================================
+62. Arsitektur Transformer dan Mekanisme Self-Attention
+========================================================================
+
+1. PENGERTIAN & GAMBARAN UMUM
+------------------------------------------------------------------------
+Diperkenalkan oleh peneliti Google pada 2017 melalui makalah ikonik 'Attention Is All You Need', arsitektur Transformer menjadi titik balik terbesar dalam sejarah AI modern. Sebelumnya, pemrosesan teks mengandalkan jaringan berulang (RNN/LSTM) yang membaca kata satu per satu secara berurutan sehingga lambat dilatih dan mudah melupakan konteks jarak jauh.
+
+Transformer menyingkirkan pemrosesan berurutan itu dan menggantinya dengan mekanisme Self-Attention, memungkinkan model memproses seluruh kalimat secara paralel sekaligus menimbang hubungan antarsetiap kata tanpa memandang jaraknya.
+
+2. CARA KERJA & KONSEP KUNCI
+------------------------------------------------------------------------
+- Self-Attention (Query, Key, Value): Menghitung seberapa besar bobot perhatian yang harus diberikan setiap token terhadap token lainnya untuk menangkap konteks makna.
+- Multi-Head Attention: Menjalankan beberapa mekanisme perhatian secara bersamaan agar model dapat menangkap tata bahasa, rujukan kata ganti, dan nuansa makna sekaligus.
+- Pemrosesan Paralel & Positional Encoding: Memproses seluruh urutan sekaligus di GPU sambil menyisipkan informasi urutan posisi kata.
+
+3. PENERAPAN & CONTOH NYATA
+------------------------------------------------------------------------
+1. Model decoder-only (keluarga GPT, Gemini, Claude, Llama) yang menjadi tulang punggung asisten AI generatif modern.
+2. Model encoder-only (seperti keluarga BERT) yang banyak digunakan pada mesin pencari, klasifikasi teks, dan pembuatan embeddings.
+3. Vision Transformer (ViT) yang mengadaptasi arsitektur Transformer untuk memecah gambar menjadi potongan (patches) dan unggul dalam computer vision.
+
+4. MANFAAT & TANTANGAN UTAMA
+------------------------------------------------------------------------
+Manfaat & Peluang Utama:
+- Skalabilitas luar biasa pada GPU/TPU modern, memungkinkan pelatihan pada triliunan token dalam waktu realistis.
+- Mampu menangkap keterkaitan konteks jarak jauh lintas paragraf hingga lintas dokumen.
+- Arsitektur serbaguna yang berhasil menyatukan pemrosesan teks, gambar, audio, video, hingga urutan biologis DNA/protein.
+
+Tantangan & Risiko Utama:
+- Kompleksitas komputasi dan memori attention standar meningkat secara kuadratik terhadap panjang urutan input.
+- Membutuhkan data pelatihan dan energi sangat besar untuk mencapai kemampuan terbaiknya.
+- Mendorong riset arsitektur alternatif dan hibrida (seperti State Space Models / Mamba) demi efisiensi urutan super panjang.
+
+5. INTISARI UTAMA
+------------------------------------------------------------------------
+Arsitektur Transformer adalah penemuan fondasional yang menyatukan berbagai cabang AI dan melahirkan gelombang model multimodal modern.
+========================================================================

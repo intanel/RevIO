@@ -1,0 +1,42 @@
+========================================================================
+ARTIFICIAL INTELLIGENCE | TOPIK #4
+KATEGORI: Arsitektur, Model Mutakhir & AI Generatif
+========================================================================
+4. Retrieval-Augmented Generation (RAG)
+========================================================================
+
+1. PENGERTIAN & GAMBARAN UMUM
+------------------------------------------------------------------------
+Retrieval-Augmented Generation (RAG) adalah arsitektur yang menghubungkan model bahasa generatif dengan sistem pencarian informasi eksternal seperti basis data dokumen perusahaan, wiki internal, atau indeks web terkini. Sebelum merangkai jawaban, sistem terlebih dahulu mengambil potongan informasi yang paling relevan untuk dijadikan rujukan kontekstual.
+
+RAG menjadi solusi paling populer di dunia enterprise karena mengatasi dua keterbatasan utama model bahasa: pengetahuan yang berhenti pada tanggal pelatihan terakhir (knowledge cutoff) serta ketidakmampuan mengakses data privat organisasi secara langsung.
+
+2. CARA KERJA & KONSEP KUNCI
+------------------------------------------------------------------------
+- Ingestion & Chunking: Memecah dokumen besar (PDF, DOCX, basis data) menjadi potongan teks terstruktur yang mudah dicari.
+- Indexing & Embedding: Mengubah setiap potongan teks menjadi vektor numerik dan menyimpannya dalam basis data vektor atau indeks hibrida.
+- Retrieval & Reranking: Mencari potongan paling relevan terhadap pertanyaan pengguna lalu mengurutkannya ulang demi presisi tertinggi.
+- Grounded Generation: Menyisipkan potongan terverifikasi ke dalam prompt agar model menyusun jawaban lengkap beserta sitasi sumber.
+
+3. PENERAPAN & CONTOH NYATA
+------------------------------------------------------------------------
+1. Asisten internal perusahaan yang menjawab pertanyaan karyawan mengenai SOP, kebijakan cuti, dan panduan teknis langsung dari dokumen resmi.
+2. Sistem riset hukum yang menelusuri ribuan putusan pengadilan dan peraturan perundang-undangan terbaru dengan rujukan pasal.
+3. Layanan bantuan pelanggan e-commerce yang selalu sinkron dengan katalog produk, stok, dan ketentuan promo hari ini.
+
+4. MANFAAT & TANTANGAN UTAMA
+------------------------------------------------------------------------
+Manfaat & Peluang Utama:
+- Menekan angka halusinasi secara drastis karena jawaban ditambatkan pada dokumen faktual yang dapat diaudit.
+- Pembaruan pengetahuan cukup dilakukan dengan mengganti dokumen di basis data tanpa perlu melatih ulang model.
+- Menjaga hak akses dokumen sesuai peran pengguna di dalam organisasi.
+
+Tantangan & Risiko Utama:
+- Kualitas jawaban sangat bergantung pada kualitas pencarian; jika dokumen relevan gagal ditemukan, jawaban tetap meleset.
+- Dokumen dengan tabel rumit, grafik, atau pemformatan berantakan sering sulit dipotong secara bersih.
+- Memerlukan perawatan pipeline data agar dokumen usang atau kontradiktif segera dibersihkan.
+
+5. INTISARI UTAMA
+------------------------------------------------------------------------
+RAG adalah jembatan praktis antara kecerdasan bahasa AI dan data aktual organisasi, menghadirkan jawaban yang akurat, mutakhir, dan dapat dipertanggungjawabkan.
+========================================================================

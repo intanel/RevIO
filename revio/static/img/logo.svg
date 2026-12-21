@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <!-- 3D Metallic Navy & Blue Extrusion -->
+    <linearGradient id="revio-extrude-side" x1="45" y1="12" x2="55" y2="55" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#477BDB"/>
+      <stop offset="0.38" stop-color="#1C2D4F"/>
+      <stop offset="1" stop-color="#0B1428"/>
+    </linearGradient>
+    <linearGradient id="revio-extrude-bottom" x1="12" y1="50" x2="52" y2="57" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1C2D4F"/>
+      <stop offset="1" stop-color="#081020"/>
+    </linearGradient>
+
+    <!-- Metallic Blue-Silver Front Prism -->
+    <linearGradient id="revio-prism-face" x1="9" y1="6" x2="49" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.45" stop-color="#E6EFFC"/>
+      <stop offset="1" stop-color="#B3CAF0"/>
+    </linearGradient>
+
+    <!-- Specular Rim Highlight -->
+    <linearGradient id="revio-rim-shine" x1="9" y1="6" x2="42" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.96"/>
+      <stop offset="1" stop-color="#477BDB" stop-opacity="0.28"/>
+    </linearGradient>
+
+    <!-- Sculpted 3D Folded Corner -->
+    <linearGradient id="revio-fold-facet" x1="36" y1="7" x2="49" y2="20" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7BA6EE"/>
+      <stop offset="1" stop-color="#2E59AC"/>
+    </linearGradient>
+
+    <!-- Recessed Optical Core -->
+    <radialGradient id="revio-lens-cavity" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse"
+                    gradientTransform="translate(27 30) rotate(48) scale(15)">
+      <stop offset="0" stop-color="#264278"/>
+      <stop offset="0.62" stop-color="#101C36"/>
+      <stop offset="1" stop-color="#081021"/>
+    </radialGradient>
+
+    <linearGradient id="revio-optical-ring" x1="19" y1="22" x2="41" y2="45" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#96BDFF"/>
+      <stop offset="0.48" stop-color="#477BDB"/>
+      <stop offset="1" stop-color="#1C3D7A"/>
+    </linearGradient>
+
+    <!-- Ground Cast Shadow -->
+    <linearGradient id="revio-cast-shadow" x1="14" y1="54" x2="55" y2="59" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0A1426" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#0A1426" stop-opacity="0.05"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Realistic Ground Cast Shadow -->
+  <path d="M16 54.5H50.5L55 50.5L52 57.5H18L16 54.5Z" fill="url(#revio-cast-shadow)"/>
+
+  <!-- 3D Extruded Side & Bottom Bevels -->
+  <path d="M49 19L54.5 24.5V51.5C54.5 53.985 52.485 56 50 56H18L12.5 51L49 19Z"
+        fill="url(#revio-extrude-side)"/>
+  <path d="M12.5 51H46.5C47.88 51 49 49.88 49 48.5V51L54.5 51.5C54.5 53.985 52.485 56 50 56H18L12.5 51Z"
+        fill="url(#revio-extrude-bottom)"/>
+
+  <!-- Primary 3D Document Prism -->
+  <path d="M12 7H36.5L49 19.5V48.5C49 50.433 47.433 52 45.5 52H12C10.067 52 8.5 50.433 8.5 48.5V10.5C8.5 8.567 10.067 7 12 7Z"
+        fill="url(#revio-prism-face)" stroke="url(#revio-rim-shine)" stroke-width="1.4" stroke-linejoin="round"/>
+
+  <!-- Glossy Specular Plane -->
+  <path d="M12 7H29.5L12 35V10.5C12 8.567 10.067 7 12 7Z" fill="#FFFFFF" opacity="0.34"/>
+
+  <!-- 3D Metallic Folded Corner -->
+  <path d="M36.5 7V17.2C36.5 18.47 37.53 19.5 38.8 19.5H49L36.5 7Z"
+        fill="url(#revio-fold-facet)"/>
+  <path d="M36.5 19.5L49 19.5L49 21.5L38 21.5C37 21.5 36.5 20.6 36.5 19.5Z"
+        fill="#101C36" opacity="0.2"/>
+
+  <!-- Precision Index Bars -->
+  <rect x="15.5" y="14" width="14" height="3" rx="1.5" fill="#477BDB"/>
+  <rect x="15.5" y="19.5" width="9.5" height="2" rx="1" fill="#7D98C0" opacity="0.8"/>
+
+  <!-- Integrated Recessed Optical Core (Unified Inside Document Prism) -->
+  <circle cx="29" cy="34.5" r="11.4" fill="url(#revio-lens-cavity)" stroke="#FFFFFF" stroke-width="1.35" stroke-opacity="0.8"/>
+  <circle cx="29" cy="34.5" r="8.3" fill="none" stroke="url(#revio-optical-ring)" stroke-width="2.7"/>
+  <circle cx="29" cy="34.5" r="3.1" fill="#477BDB"/>
+  <circle cx="27.8" cy="33.3" r="1.2" fill="#E3EFFF"/>
+  <path d="M23.1 28.7A8.3 8.3 0 0 1 32.6 27.0" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" opacity="0.85"/>
+  <path d="M35.5 41.0L43.0 48.5" stroke="url(#revio-optical-ring)" stroke-width="3.7" stroke-linecap="round"/>
+  <path d="M35.7 40.8L42.3 47.4" stroke="#A7CAFF" stroke-width="1.15" stroke-linecap="round" opacity="0.9"/>
+</svg>

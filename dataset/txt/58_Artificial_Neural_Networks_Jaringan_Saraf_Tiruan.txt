@@ -1,0 +1,41 @@
+========================================================================
+ARTIFICIAL INTELLIGENCE | TOPIK #58
+KATEGORI: Dasar & Sejarah Artificial Intelligence
+========================================================================
+58. Artificial Neural Networks (Jaringan Saraf Tiruan)
+========================================================================
+
+1. PENGERTIAN & GAMBARAN UMUM
+------------------------------------------------------------------------
+Artificial Neural Networks (ANN) adalah model komputasi yang terinspirasi secara longgar oleh struktur neuron di otak biologis. Jaringan ini tersusun atas ribuan hingga miliaran simpul matematis (neuron buatan) yang terhubung dalam lapisan input, lapisan tersembunyi (hidden layers), dan lapisan output.
+
+Setiap koneksi memiliki bobot numerik (weight) yang menyesuaikan kekuatannya selama proses pelatihan. Dengan menyusun banyak lapisan dan fungsi aktivasi non-linear, jaringan saraf mampu mempelajari representasi data yang sangat kompleks secara hierarkis.
+
+2. CARA KERJA & KONSEP KUNCI
+------------------------------------------------------------------------
+- Weighted Sum & Bias: Setiap neuron menghitung jumlah berbobot dari sinyal masukannya lalu menambahkan nilai bias tertentu.
+- Fungsi Aktivasi (ReLU, GELU, Sigmoid): Memperkenalkan sifat non-linear agar jaringan dapat memodelkan hubungan kompleks, bukan sekadar garis lurus.
+- Hierarki Representasi Lapisan: Lapisan awal mengenali pola sederhana (tepi gambar atau suku kata), sedangkan lapisan lebih dalam merangkainya menjadi konsep utuh.
+
+3. PENERAPAN & CONTOH NYATA
+------------------------------------------------------------------------
+1. Multilayer Perceptron (MLP) untuk klasifikasi pola sinyal biomedis dan prediksi risiko kredit.
+2. Lapisan Feed-Forward Network di dalam setiap blok Transformer yang menyimpan sebagian besar kapasitas pengetahuan model bahasa.
+3. Jaringan klasifikasi suara yang mengenali kata pemicu (wake word) pada speaker pintar di rumah.
+
+4. MANFAAT & TANTANGAN UTAMA
+------------------------------------------------------------------------
+Manfaat & Peluang Utama:
+- Fleksibilitas sangat tinggi: secara teoretis jaringan saraf dapat mendekati hampir segala fungsi matematis kontinu (universal approximator).
+- Mampu mengekstrak fitur penting secara otomatis tanpa perancangan fitur manual yang rumit.
+- Menjadi blok bangunan dasar bagi seluruh arsitektur modern seperti CNN, RNN, dan Transformer.
+
+Tantangan & Risiko Utama:
+- Membutuhkan data dalam jumlah besar agar tidak sekadar menghafal contoh pelatihan.
+- Sulit diinterpretasikan secara langsung karena informasi tersebar di jutaan bobot parameter.
+- Proses komputasi matriks yang intensif membutuhkan akselerator perangkat keras untuk skala besar.
+
+5. INTISARI UTAMA
+------------------------------------------------------------------------
+Jaringan saraf tiruan adalah fondasi matematis dari revolusi deep learning—mengubah deretan perkalian matriks sederhana menjadi kemampuan pengenalan pola luar biasa.
+========================================================================

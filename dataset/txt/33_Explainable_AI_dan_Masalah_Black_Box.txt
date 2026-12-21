@@ -1,0 +1,41 @@
+========================================================================
+ARTIFICIAL INTELLIGENCE | TOPIK #33
+KATEGORI: Etika, Keamanan, Regulasi & Risiko AI
+========================================================================
+33. Explainable AI (XAI) & Masalah 'Black Box'
+========================================================================
+
+1. PENGERTIAN & GAMBARAN UMUM
+------------------------------------------------------------------------
+Model pembelajaran mendalam modern memiliki miliaran parameter yang saling berinteraksi secara non-linear sehingga sering dijuluki sebagai 'kotak hitam' (black box): kita melihat masukan dan keluarannya, tetapi sulit menelusuri secara persis alasan di balik keputusan tersebut.
+
+Explainable AI (XAI) merupakan bidang riset dan rekayasa yang bertujuan membuka kotak hitam itu, menyajikan penjelasan yang dapat dipahami manusia mengenai faktor-faktor pendorong suatu prediksi—sebuah syarat mutlak pada sektor berisiko tinggi.
+
+2. CARA KERJA & KONSEP KUNCI
+------------------------------------------------------------------------
+- Feature Attribution (SHAP & LIME): Menghitung seberapa besar kontribusi tiap variabel masukan (misalnya rasio utang atau usia) terhadap skor keputusan akhir.
+- Visual Saliency Maps: Menyoroti area spesifik pada citra medis atau foto yang paling memengaruhi keputusan model computer vision.
+- Mechanistic Interpretability: Riset mendalam untuk memetakan sirkuit internal dan konsep spesifik di dalam jaringan saraf bahasa besar.
+
+3. PENERAPAN & CONTOH NYATA
+------------------------------------------------------------------------
+1. Sistem perbankan yang menjelaskan faktor utama penolakan kredit kepada nasabah sehingga mereka tahu hal konkret yang perlu diperbaiki.
+2. Peta panas (heatmap) pada citra paru-paru yang menunjukkan kepada dokter titik pasti tempat AI mendeteksi indikasi tumor.
+3. Pengujian interpretabilitas yang mengungkap apakah sebuah model benar-benar mengenali objek utama atau hanya menghafal tanda air di sudut gambar.
+
+4. MANFAAT & TANTANGAN UTAMA
+------------------------------------------------------------------------
+Manfaat & Peluang Utama:
+- Membangun kepercayaan pengguna profesional dan memudahkan proses banding atau koreksi atas keputusan otomatis.
+- Membantu pengembang mendeteksi bug tersembunyi, kebocoran data, dan bias sebelum sistem diluncurkan.
+- Memenuhi ketentuan hukum mengenai 'hak atas penjelasan' (right to explanation) dalam regulasi perlindungan data dan AI.
+
+Tantangan & Risiko Utama:
+- Sering muncul kompromi antara model paling akurat (kompleks) dan model paling mudah dijelaskan (sederhana).
+- Penjelasan pasca-proses (post-hoc) terkadang hanya berupa pendekatan dan tidak selalu mencerminkan proses internal sesungguhnya.
+- Tingkat penjelasan yang dibutuhkan berbeda-beda antara insinyur ML, dokter, hakim, dan konsumen awam.
+
+5. INTISARI UTAMA
+------------------------------------------------------------------------
+Ketika AI ikut menentukan keputusan penting bagi hidup manusia, akurasi tinggi saja tidak cukup—sistem juga harus mampu menjelaskan 'mengapa'.
+========================================================================

@@ -1,0 +1,41 @@
+========================================================================
+ARTIFICIAL INTELLIGENCE | TOPIK #60
+KATEGORI: Dasar & Sejarah Artificial Intelligence
+========================================================================
+60. Overfitting, Underfitting, dan Generalisasi Model
+========================================================================
+
+1. PENGERTIAN & GAMBARAN UMUM
+------------------------------------------------------------------------
+Tujuan sejati melatih model AI bukanlah meraih skor 100% pada data latihan, melainkan mencapai generalisasi: kemampuan memberikan prediksi yang akurat pada data baru di dunia nyata yang belum pernah dilihat sebelumnya.
+
+Dua jebakan klasik yang menghalangi generalisasi adalah underfitting (model terlalu sederhana sehingga gagal menangkap pola dasar) dan overfitting (model terlalu kompleks hingga menghafal derau acak pada data latih namun gagal saat diuji pada data baru).
+
+2. CARA KERJA & KONSEP KUNCI
+------------------------------------------------------------------------
+- Train / Validation / Test Split: Memisahkan dataset secara ketat agar performa model selalu diuji pada data yang benar-benar terpisah dari pelatihan.
+- Regularisasi (L1/L2, Dropout, Weight Decay): Membatasi kompleksitas bobot atau mematikan sebagian neuron secara acak saat pelatihan agar model tidak terlalu bergantung pada pola sempit.
+- Cross-Validation & Early Stopping: Memantau kurva kesalahan validasi dan menghentikan pelatihan tepat sebelum performa pada data uji mulai memburuk.
+
+3. PENERAPAN & CONTOH NYATA
+------------------------------------------------------------------------
+1. Model prediksi saham yang terlihat sempurna pada grafik historis masa lalu (overfitting) namun langsung merugi saat menghadapi kondisi pasar baru.
+2. Penambahan augmentasi gambar (rotasi, potong, ubah pencahayaan) saat melatih model visi komputer agar tetap akurat di berbagai sudut kamera.
+3. Penerapan k-fold cross-validation pada riset medis berdataset kecil untuk memastikan hasil evaluasi stabil dan bukan kebetulan.
+
+4. MANFAAT & TANTANGAN UTAMA
+------------------------------------------------------------------------
+Manfaat & Peluang Utama:
+- Menjamin keandalan model ketika diterapkan di lingkungan produksi menghadapi variasi pengguna nyata.
+- Menghindarkan organisasi dari keputusan bisnis keliru akibat ilusi skor tinggi di tahap eksperimen.
+- Membantu menyeimbangkan ukuran model dengan jumlah data yang tersedia.
+
+Tantangan & Risiko Utama:
+- Data leakage (kebocoran informasi dari data uji ke data latih) dapat menyamarkan overfitting sehingga tidak terdeteksi hingga sistem dirilis.
+- Pergeseran distribusi data dunia nyata seiring waktu (distribution shift) tetap dapat merusak generalisasi model yang tadinya baik.
+- Menemukan titik keseimbangan bias-variance membutuhkan eksperimen disiplin dan kurasi data yang cermat.
+
+5. INTISARI UTAMA
+------------------------------------------------------------------------
+Model yang hebat bukan yang paling hafal data masa lalu, melainkan yang paling tangguh melakukan generalisasi pada kenyataan baru yang belum pernah ditemui.
+========================================================================

@@ -1,0 +1,41 @@
+========================================================================
+ARTIFICIAL INTELLIGENCE | TOPIK #78
+KATEGORI: Teknik Pelatihan, Data & Rekayasa AI
+========================================================================
+78. Graph Neural Networks (GNN) untuk Data Berjaringan
+========================================================================
+
+1. PENGERTIAN & GAMBARAN UMUM
+------------------------------------------------------------------------
+Banyak fenomena dunia nyata tidak berbentuk tabel baris-kolom maupun kisi piksel gambar, melainkan jaringan relasi (graf): jejaring sosial pertemanan, struktur ikatan atom dalam molekul obat, peta jalan perkotaan, jaringan transaksi antarrekening, dan sistem rekomendasi pengguna-produk.
+
+Graph Neural Networks (GNN) adalah keluarga deep learning yang dirancang khusus untuk belajar langsung dari struktur graf, menangkap bukan hanya sifat masing-masing titik (node), tetapi juga pola konektivitas dengan tetangga di sekelilingnya.
+
+2. CARA KERJA & KONSEP KUNCI
+------------------------------------------------------------------------
+- Message Passing: Setiap simpul bertukar dan merangkum informasi fitur dari simpul-simpul tetangganya secara bertahap di tiap lapisan GNN.
+- Node, Edge & Graph Prediction: Mampu memprediksi sifat suatu simpul (akun penipu?), kemungkinan munculnya hubungan baru (rekomendasi tautan?), atau sifat seluruh graf (toksisitas molekul?).
+- Graph Attention Networks (GAT): Memberikan bobot kepentingan berbeda pada setiap koneksi tetangga sehingga hubungan paling relevan mendapat perhatian lebih besar.
+
+3. PENERAPAN & CONTOH NYATA
+------------------------------------------------------------------------
+1. Prediksi estimasi waktu tiba (ETA) pada aplikasi peta digital dengan memodelkan jaringan persimpangan dan ruas jalan sebagai graf dinamis.
+2. Mesin rekomendasi berskala ratusan juta pengguna yang mempelajari jaringan interaksi antara pengguna, konten, dan kreator.
+3. Prediksi sifat kimia molekul dan peramalan cuaca global dengan memodelkan kisi bumi sebagai graf spasial.
+
+4. MANFAAT & TANTANGAN UTAMA
+------------------------------------------------------------------------
+Manfaat & Peluang Utama:
+- Mengeksploitasi informasi relasional kaya yang hilang jika data dipaksa masuk ke format tabel datar.
+- Sangat efektif mengungkap pola jaringan tersembunyi seperti sindikat penipuan terorganisir atau komunitas pengguna.
+- Fleksibel menangani graf dengan ukuran dan bentuk koneksi berbeda-beda.
+
+Tantangan & Risiko Utama:
+- Skalabilitas pelatihan pada graf raksasa bermiliaran simpul menuntut teknik sampling tetangga yang cermat.
+- Masalah over-smoothing: jika lapisan GNN terlalu dalam, representasi semua simpul cenderung menjadi seragam dan kehilangan ciri khas.
+- Graf dunia nyata terus berubah secara dinamis setiap detik (temporal graphs) sehingga pembaruan real-time cukup kompleks.
+
+5. INTISARI UTAMA
+------------------------------------------------------------------------
+Graph Neural Networks membuka cara baru bagi AI memahami dunia yang saling terhubung—karena sering kali makna sejati sesuatu ditentukan oleh relasinya dengan sekitar.
+========================================================================

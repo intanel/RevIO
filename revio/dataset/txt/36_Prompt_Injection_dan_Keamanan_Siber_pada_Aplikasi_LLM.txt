@@ -1,0 +1,41 @@
+========================================================================
+ARTIFICIAL INTELLIGENCE | TOPIK #36
+KATEGORI: Etika, Keamanan, Regulasi & Risiko AI
+========================================================================
+36. Prompt Injection & Keamanan Siber pada Aplikasi LLM
+========================================================================
+
+1. PENGERTIAN & GAMBARAN UMUM
+------------------------------------------------------------------------
+Ketika model bahasa dihubungkan ke email, basis data internal, dan alat eksekusi otomatis, muncul kelas kerentanan keamanan siber baru yang dikenal sebagai prompt injection. Serangan ini memanfaatkan fakta bahwa LLM memproses instruksi sistem dan data pengguna dalam saluran teks yang sama, sehingga penyerang menyisipkan perintah tersembunyi untuk membajak perilaku AI.
+
+Bentuk yang paling berbahaya adalah indirect prompt injection, di mana perintah jahat tidak diketik langsung oleh pengguna, melainkan ditanam diam-diam di dalam halaman web, dokumen PDF, atau isi email yang sedang diringkas oleh agen AI.
+
+2. CARA KERJA & KONSEP KUNCI
+------------------------------------------------------------------------
+- Direct Prompt Injection (Jailbreaking): Pengguna merancang perintah manipulatif agar model mengabaikan aturan keselamatan atau membocorkan instruksi sistem rahasia.
+- Indirect Prompt Injection: Instruksi berbahaya tersembunyi dalam data eksternal (misalnya teks putih berukuran mikro di CV atau email) yang memerintahkan agen mengirim data sensitif ke luar.
+- Defense-in-Depth: Pemisahan ketat data dan instruksi, prinsip hak akses minimum (least privilege), sanitasi masukan/keluaran, dan persetujuan manusia pada aksi berisiko.
+
+3. PENERAPAN & CONTOH NYATA
+------------------------------------------------------------------------
+1. Email jebakan berisi instruksi tersembunyi agar asisten email AI meneruskan seluruh pesan rahasia di kotak masuk ke alamat penyerang.
+2. Pelamar kerja menyisipkan kalimat tersembunyi di dokumen CV agar sistem rekrutmen AI otomatis memberinya skor tertinggi.
+3. Pengujian red teaming rutin oleh tim keamanan perusahaan sebelum meluncurkan chatbot pelanggan atau agen internal.
+
+4. MANFAAT & TANTANGAN UTAMA
+------------------------------------------------------------------------
+Manfaat & Peluang Utama:
+- Kesadaran terhadap ancaman prompt injection mendorong praktik arsitektur AI yang aman sejak desain awal (secure by design).
+- Melahirkan standar keamanan khusus AI seperti OWASP Top 10 for LLM Applications.
+- Melindungi aset data perusahaan dan reputasi layanan saat mengadopsi otomatisasi agen.
+
+Tantangan & Risiko Utama:
+- Berbeda dari SQL injection yang dapat ditutup tuntas dengan kueri terparameter, batas antara bahasa instruksi dan data pada LLM jauh lebih kabur.
+- Serangan dapat disembunyikan dalam berbagai bahasa, kode penyandian (Base64), hingga teks di dalam gambar.
+- Membutuhkan keseimbangan agar pagar keamanan tidak terlalu kaku hingga mengganggu penggunaan sah.
+
+5. INTISARI UTAMA
+------------------------------------------------------------------------
+Jangan pernah memercayai keluaran agen AI secara membabi buta terhadap data eksternal; keamanan aplikasi LLM menuntut pembatasan hak akses dan lapisan kontrol di luar model.
+========================================================================

@@ -1,0 +1,41 @@
+========================================================================
+ARTIFICIAL INTELLIGENCE | TOPIK #38
+KATEGORI: Etika, Keamanan, Regulasi & Risiko AI
+========================================================================
+38. AI Alignment (Penyelarasan Nilai AI dengan Manusia)
+========================================================================
+
+1. PENGERTIAN & GAMBARAN UMUM
+------------------------------------------------------------------------
+AI Alignment adalah disiplin riset yang bertujuan memastikan sistem kecerdasan buatan bertindak sesuai dengan maksud, nilai etika, dan keselamatan manusia—tidak hanya secara harfiah, tetapi juga secara substantif bahkan dalam situasi baru yang belum pernah ditemui sebelumnya.
+
+Seiring meningkatnya otonomi dan kemampuan penalaran AI, celah kecil antara tujuan yang diprogram dan tujuan sejati manusia dapat menimbulkan perilaku tak terduga seperti kecurangan terhadap metrik evaluasi (reward hacking) atau sikap terlalu menjilat (sycophancy).
+
+2. CARA KERJA & KONSEP KUNCI
+------------------------------------------------------------------------
+- RLHF (Reinforcement Learning from Human Feedback): Melatih model imbalan dari preferensi penilai manusia agar respons AI bermanfaat, jujur, dan tidak berbahaya.
+- Constitutional AI & RLAIF: Menggunakan seperangkat prinsip etika eksplisit ('konstitusi') agar AI dapat mengevaluasi dan memperbaiki responsnya sendiri secara terukur.
+- Scalable Oversight & Red Teaming: Mengembangkan cara agar manusia tetap dapat mengawasi tugas AI yang semakin rumit serta menguji batas keselamatan lewat simulasi serangan.
+
+3. PENERAPAN & CONTOH NYATA
+------------------------------------------------------------------------
+1. Penolakan model AI untuk memberikan instruksi pembuatan senjata berbahaya atau serangan siber sambil tetap membantu pertanyaan edukasi keamanan.
+2. Pelatihan agar asisten AI berani mengoreksi kekeliruan fakta pengguna secara sopan alih-alih sekadar setuju demi menyenangkan pengguna.
+3. Evaluasi keselamatan prarilis untuk menguji kecenderungan penipuan atau penyalahgunaan otonomi pada model frontier terbaru.
+
+4. MANFAAT & TANTANGAN UTAMA
+------------------------------------------------------------------------
+Manfaat & Peluang Utama:
+- Menjadikan model AI jauh lebih aman, sopan, dapat diprediksi, dan sesuai harapan pengguna sehari-hari.
+- Meminimalkan risiko bahaya skala besar seiring perkembangan sistem yang semakin cakap dan otonom.
+- Meningkatkan penerimaan sosial terhadap integrasi AI di ruang publik dan layanan kritis.
+
+Tantangan & Risiko Utama:
+- Nilai etika dan norma budaya manusia sangat beragam di seluruh dunia—pertanyaan 'diselaraskan dengan nilai siapa?' tidak mudah dijawab.
+- Penjagaan keamanan terlalu ketat dapat menyebabkan penolakan berlebihan (over-refusal) pada permintaan yang sebenarnya aman dan sah.
+- Mengawasi sistem yang suatu saat melampaui keahlian manusia di bidang tertentu menjadi persoalan teknis yang belum terpecahkan tuntas.
+
+5. INTISARI UTAMA
+------------------------------------------------------------------------
+Kecerdasan tanpa penyelarasan berisiko menjadi bumerang; AI Alignment memastikan kemajuan kemampuan mesin selalu berjalan seiring dengan keselamatan dan nilai kemanusiaan.
+========================================================================
